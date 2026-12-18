@@ -1,0 +1,1069 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ehan Bhuiyan Portfolio</title>
+<meta name="claude:search" content="A mechanical engineering student's project portfolio with a page per project: a race-car brake pedal, a 3D-printed desktop robot arm, a liquid-cooled cold plate, a 3D-printed wall bracket and a class wind-turbine design. Each page covers the problem, CAD renders, hand calculations, FEA stress and temperature plots, design iterations and engineering drawings. Styled like a technical drawing sheet."><meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: home page of project cards; each project gets its own short page (hash route). Drawing-sheet details as the subject's vernacular. */
+:root {
+  --bg: #e9edf1;          /* brushed aluminium */
+  --sheet: #f7f9fb;       /* drawing paper */
+  --ink: #131a21;
+  --muted: #56626f;
+  --rule: #c3ccd5;
+  --accent: #0a6cb3;      /* coolant blue */
+  --accent-ink: #ffffff;
+  --accent-wash: #dbe9f5;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1216; --sheet: #141b21; --ink: #e3e9ee; --muted: #8f9cab; --rule: #2a3540;
+    --accent: #4ea9ea; --accent-ink: #06121c; --accent-wash: #15293a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1216; --sheet: #141b21; --ink: #e3e9ee; --muted: #8f9cab; --rule: #2a3540;
+  --accent: #4ea9ea; --accent-ink: #06121c; --accent-wash: #15293a; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.eyebrow { font: 500 12px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- top bar ---------- */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding-block: 18px; border-bottom: 1px solid var(--rule); }
+.bar .me { font: 700 22px/1 var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--ink); text-decoration: none; margin-right: auto; }
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; font: 500 13px/1 var(--mono); padding: 9px 11px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); text-decoration: none; }
+.chip:hover { border-color: var(--accent); }
+.chip.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button.chip { cursor: pointer; }
+.chip .addr { user-select: all; }
+
+/* ---------- home ---------- */
+.intro { padding-block: 64px 40px; display: grid; gap: 18px; }
+.intro h1 { font: 700 clamp(52px, 10vw, 112px)/.9 var(--display); text-transform: uppercase; margin: 0; text-wrap: balance; }
+.intro p { margin: 0; max-width: 58ch; font-size: 19px; color: var(--muted); }
+.intro p strong { color: var(--ink); font-weight: 500; }
+
+.cards-h { display: flex; align-items: baseline; gap: 14px; border-top: 1.5px solid var(--ink); padding-top: 12px; margin-bottom: 20px; }
+.cards-h h2 { font: 600 28px/1 var(--display); text-transform: uppercase; margin: 0; letter-spacing: .02em; }
+.cards-h .eyebrow { margin-left: auto; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+.card { display: grid; background: var(--sheet); border: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.card:hover { border-color: var(--accent); }
+.card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 52%; border-bottom: 1px solid var(--rule); }
+.card .body { padding: 18px 20px 20px; display: grid; gap: 8px; }
+.card h3 { margin: 0; font: 600 28px/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tags span { font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 6px 7px; background: var(--accent-wash); color: var(--accent); }
+.card .go { font: 500 13px/1 var(--mono); color: var(--accent); margin-top: 6px; }
+
+.skills { margin-top: 56px; display: grid; gap: 16px; }
+.skillgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.skillgrid div { padding: 16px 18px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--sheet); min-width: 0; }
+.skillgrid h4 { margin: 0 0 6px; font: 600 18px/1.1 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+.skillgrid p { margin: 0; font-size: 14px; color: var(--muted); }
+@media (max-width: 760px) { .skillgrid { grid-template-columns: 1fr; } }
+
+/* ---------- project page ---------- */
+.back { display: inline-block; margin-top: 28px; font: 500 13px/1 var(--mono); text-decoration: none; }
+.p-head { padding-block: 20px 28px; display: grid; gap: 12px; }
+.p-head h1 { font: 700 clamp(42px, 7vw, 76px)/.92 var(--display); text-transform: uppercase; margin: 0; text-wrap: balance; }
+.p-head .lede { margin: 0; max-width: 60ch; font-size: 19px; }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1.5px solid var(--ink); background: var(--sheet); margin-top: 24px; }
+.facts div { padding: 10px 14px 12px; border-right: 1px solid var(--rule); min-width: 0; }
+.facts div:last-child { border-right: 0; }
+.facts dt { font: 500 10px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.facts dd { margin: 0; font: 500 14px/1.4 var(--mono); overflow-wrap: anywhere; }
+@media (max-width: 760px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .facts div:nth-child(2) { border-right: 0; } .facts div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); } }
+
+figure { margin: 0; }
+.shot { background: var(--sheet); border: 1px solid var(--rule); overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.hero .shot img { aspect-ratio: 16 / 8; object-fit: cover; object-position: 50% 52%; }
+figcaption { padding: 8px 2px 0; color: var(--muted); font-size: 14px; }
+
+.block { margin-top: 56px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px 40px; border-top: 1.5px solid var(--ink); padding-top: 14px; }
+.block > h2 { margin: 0; font: 600 26px/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.block > .content { display: grid; gap: 18px; min-width: 0; }
+.block p { margin: 0; max-width: 64ch; }
+@media (max-width: 760px) { .block { grid-template-columns: 1fr; } }
+
+.points { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.points li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 4px 12px; }
+.points .n { font: 600 22px/1.1 var(--display); color: var(--accent); }
+.points b { display: block; font-weight: 600; }
+.points span.t { color: var(--muted); font-size: 15px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1.5px solid var(--ink); background: var(--sheet); }
+.stat { padding: 14px 16px; border-right: 1px solid var(--rule); display: grid; gap: 4px; min-width: 0; }
+.stat:last-child { border-right: 0; }
+.stat .v { font: 600 38px/1 var(--display); font-variant-numeric: tabular-nums; }
+.stat .v small { font: 500 15px/1 var(--mono); color: var(--muted); margin-left: 4px; }
+.stat .k { font: 500 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 520px) { .stats { grid-template-columns: 1fr; } .stat { border-right: 0; border-bottom: 1px solid var(--rule); } .stat:last-child { border-bottom: 0; } }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 760px) { .pair { grid-template-columns: 1fr; } }
+
+.p-foot { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; border-top: 1.5px solid var(--ink); padding-top: 16px; }
+
+footer { margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; color: var(--muted); font: 400 12px/1.5 var(--mono); }
+
+/* lightbox */
+dialog#lb { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1700px); max-height: 92vh; }
+dialog#lb::backdrop { background: rgba(8, 12, 16, .82); }
+dialog#lb img { display: block; max-width: 100%; max-height: 86vh; width: auto; height: auto; background: var(--sheet); }
+dialog#lb p { margin: 8px 0 0; color: #d9e1e8; font: 400 13px/1.4 var(--mono); }
+dialog#lb button { position: absolute; top: 8px; right: 8px; font: 600 13px/1 var(--mono); padding: 8px 10px; border: 0; background: var(--sheet); color: var(--ink); cursor: pointer; }
+</style>
+
+<div class="wrap">
+  <header class="bar">
+    <a class="me" href="#home">Ehan Bhuiyan</a>
+    <div class="contact">
+      <a class="chip primary" href="mailto:ehanb@vt.edu">Email</a>
+      <button class="chip" type="button" id="copy-email" aria-label="Copy email address"><span class="addr">ehanb@vt.edu</span><span id="copy-label">Copy</span></button>
+      <a class="chip" id="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+    </div>
+  </header>
+
+  <!-- =================== HOME =================== -->
+  <main id="view-home">
+    <section class="intro">
+      <div class="eyebrow">Mechanical engineering · Project portfolio</div>
+      <h1>Ehan Bhuiyan</h1>
+      <p>I design mechanical parts and check that they work. Each project below has its own page: <strong>the problem, what I built, the key decisions, and how I tested it.</strong></p>
+    </section>
+
+    <section aria-labelledby="h-projects">
+      <div class="cards-h"><h2 id="h-projects">Projects</h2><span class="eyebrow">8 projects</span></div>
+      <div class="cards">
+        <a class="card" href="#room-load">
+          <img src="images/m01_sheet_m101.jpg" alt="Drawing sheet M-101: a mechanical floor plan of one room with a supply duct and grille, beside a load summary table" style="object-fit:contain;background:#e4e4e4">
+          <div class="body">
+            <div class="eyebrow">Building HVAC &middot; personal project &middot; 2026</div>
+            <h3>Room Cooling Load: Hand Calc vs Revit</h3>
+            <p>I measured my own room and sized its cooling load twice &mdash; by hand from ASHRAE tables, and in Revit&rsquo;s load analysis. The two answers are 11.9% apart, which is one duct size, and the write-up explains why.</p>
+            <div class="tags"><span>Revit MEP</span><span>ASHRAE load calcs</span><span>Duct sizing</span><span>Psychrometrics</span></div>
+            <span class="go">View project &rarr;</span>
+          </div>
+        </a>
+        <a class="card" href="#brake-pedal">
+          <img src="images/p01_pedal_trimetric.png" alt="Machined aluminium brake pedal lying on its side: pivot hole on the left, master-cylinder tab below, foot pad on the right" style="object-fit:contain;background:#e4e4e4">
+          <div class="body">
+            <div class="eyebrow">Vehicle design · 2026</div>
+            <h3>Race-Car Brake Pedal</h3>
+            <p>A 319 g machined 7075 pedal that carries the 2000 N design load. FEA showed my first version failed, and it took four versions to fix it.</p>
+            <div class="tags"><span>SOLIDWORKS</span><span>Hand calcs</span><span>FEA</span><span>Design iteration</span></div>
+            <span class="go">View project →</span>
+          </div>
+        </a>
+        <a class="card" href="#robot-arm">
+          <img src="images/r01_arm_trimetric.png" alt="CAD render of an orange desktop robot arm designed for 3D printing, on a dark base: turntable, shoulder servo bracket, two flat links and a servo gripper" style="object-fit:contain;background:#e4e4e4">
+          <div class="body">
+            <div class="eyebrow">Robotics · personal project · 2026</div>
+            <h3>4-DOF Desktop Robot Arm</h3>
+            <p>An arm designed for FDM printing, with 3 MG996R servos and an SG90 gripper. Torque hand calcs set the 100 g payload, and FEA took the upper arm from FOS 6.9 to 12.8 and cut its deflection by 43%.</p>
+            <div class="tags"><span>SOLIDWORKS assembly</span><span>Torque sizing</span><span>FEA</span><span>3D printing</span></div>
+            <span class="go">View project →</span>
+          </div>
+        </a>
+        <a class="card" href="#baja-bracket">
+          <img src="images/k01_bracket_trimetric.png" alt="Bent steel U-channel bracket with two tapered ears and a pivot hole" style="object-fit:contain;background:#e4e4e4">
+          <div class="body">
+            <div class="eyebrow">Baja SAE · manufacturing · 2026</div>
+            <h3>Pedal-Box Pivot Bracket</h3>
+            <p>A laser-cut, press-brake-bent 4130 steel bracket that carries my brake pedal's 7.9 kN pivot load. The FEA reaction check caught a doubled load, and v2 passes at FOS 2.44.</p>
+            <div class="tags"><span>Sheet metal</span><span>FEA</span><span>DFM</span><span>Welded steel</span></div>
+            <span class="go">View project →</span>
+          </div>
+        </a>
+        <a class="card" href="#cold-plate">
+          <img src="images/03_section_plan_iso.png" alt="Cold plate cut open at its mid-plane, showing the serpentine coolant channel">
+          <div class="body">
+            <div class="eyebrow">Thermal hardware · 2026</div>
+            <h3>Liquid-Cooled Cold Plate</h3>
+            <p>An aluminium plate with a hidden coolant channel that keeps a high-power electronics module cool.</p>
+            <div class="tags"><span>SOLIDWORKS</span><span>GD&amp;T</span><span>FEA</span><span>Thermal FEA</span><span>Assembly</span></div>
+            <span class="go">View project →</span>
+          </div>
+        </a>
+        <a class="card" href="#team-turbine">
+          <img src="images/t01_turbine_cad.jpg" alt="SOLIDWORKS model of a hybrid wind turbine: white Savonius core under a teal dome, wrapped by three curved Darrieus blades" style="object-fit:contain;background:#e4e4e4">
+          <div class="body">
+            <div class="eyebrow">Team project · ENGE 1216 · Fall 2026</div>
+            <h3>Hybrid Savonius–Darrieus Turbine</h3>
+            <p>A six-person team turbine for Santorini rooftops. My parts: the CFD in SOLIDWORKS Flow Simulation, the Python analysis tools, and the project schedule and final presentation.</p>
+            <div class="tags"><span>CFD</span><span>Python</span><span>Teamwork</span><span>Prototyping</span></div>
+            <span class="go">View project →</span>
+          </div>
+        </a>
+        <a class="card" href="#wall-bracket">
+          <img src="images/b01_bracket_trimetric.png" alt="Blue 3D-printed wall bracket with a triangular truss arm and a hanging hole at the tip">
+          <div class="body">
+            <div class="eyebrow">3D-printed hardware · 2026</div>
+            <h3>3D-Printed Truss Wall Bracket</h3>
+            <p>A 59 g PLA bracket that holds a 50 N hanging load with a large safety margin and prints flat with no supports.</p>
+            <div class="tags"><span>SOLIDWORKS</span><span>Design for 3D printing</span><span>FEA</span></div>
+            <span class="go">View project →</span>
+          </div>
+        </a>
+        <a class="card" href="#helix-bloom">
+          <img src="images/h01_helix_assembly.png" alt="SOLIDWORKS assembly of a three-blade twisted vertical-axis wind turbine between two round end caps" style="object-fit:contain;background:#e4e4e4">
+          <div class="body">
+            <div class="eyebrow">Class project · ENGE 1216 · Fall 2026</div>
+            <h3>Helix Bloom Wind Turbine</h3>
+            <p>A quiet, three-blade twisted vertical-axis wind turbine for city rooftops: taken from sketch, to paper prototype, to SOLIDWORKS assembly.</p>
+            <div class="tags"><span>SOLIDWORKS</span><span>Lofts</span><span>Rapid prototyping</span><span>Design process</span></div>
+            <span class="go">View project →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="skills" aria-labelledby="h-skills">
+      <div class="cards-h"><h2 id="h-skills">Skills</h2></div>
+      <div class="skillgrid">
+        <div><h4>CAD</h4><p>SOLIDWORKS parts, assemblies and mates, section views, design for manufacture.</p></div>
+        <div><h4>Drawings</h4><p>ISO drawings, GD&amp;T datums, flatness and position tolerances, title blocks.</p></div>
+        <div><h4>Analysis</h4><p>SOLIDWORKS Simulation static and thermal studies, mesh convergence, plus hand calculations (beam bending, Goodman fatigue, convection) to check the results.</p></div>
+        <div><h4>Design for 3D printing</h4><p>Print orientation, wall and fillet minimums, support-free geometry in PLA.</p></div>
+        <div><h4>Hand calculations</h4><p>Statics, beam bending and joint checks to size parts before FEA, then compare against it.</p></div>
+        <div><h4>Documentation</h4><p>Writing up design decisions, load cases and test results so others can check them.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================== PROJECT: COLD PLATE =================== -->
+  <main id="view-cold-plate" hidden>
+    <a class="back" href="#home">← All projects</a>
+
+    <div class="p-head">
+      <div class="eyebrow">Project · Thermal hardware · 2026</div>
+      <h1>Liquid-Cooled Cold Plate</h1>
+      <p class="lede">High-power electronics run hot. This aluminium plate pulls heat away by running coolant through a channel hidden inside it, while the module bolts on top.</p>
+    </div>
+
+    <figure class="hero">
+      <div class="shot"><img src="images/03_section_plan_iso.png" alt="Cold plate cut open at its mid-plane, showing the serpentine coolant channel and the two ports" data-cap="Cut-away at the mid-plane: coolant enters top-left, snakes through six runs and leaves bottom-left."></div>
+      <figcaption>Cut-away view. The channel is sealed inside the plate, so this is the only way to see it.</figcaption>
+    </figure>
+
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Design, drawing, analysis</dd></div>
+      <div><dt>Tools</dt><dd>SOLIDWORKS 2026</dd></div>
+      <div><dt>Material</dt><dd>Aluminium 6061-T6</dd></div>
+      <div><dt>Size · Mass</dt><dd>200 × 120 × 18 mm · 977 g</dd></div>
+    </dl>
+
+    <section class="block">
+      <h2>The problem</h2>
+      <div class="content">
+        <p>Design a cold plate for a 90 × 70 mm electronics module. It needed a serpentine coolant channel (9 × 9 mm), two coolant ports on one end, four bolt holes for the module and bolt-down flanges, all in an 18 mm thick plate.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>What I built</h2>
+      <div class="content">
+        <div class="pair">
+          <figure>
+            <div class="shot"><img src="images/04_section_plan_top.png" alt="Top view of the cut-away showing the full channel path" data-cap="Channel path from above: six straight runs joined by five U-turns, all corners rounded R2."></div>
+            <figcaption>Channel path: six runs, five U-turns.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="images/06_assembly_iso.png" alt="Cold plate with the dark electronics module seated in its recess" data-cap="Assembly: the module sits in a 0.5 mm locating recess, lined up with the bolt holes."></div>
+            <figcaption>Assembly with the electronics module.</figcaption>
+          </figure>
+        </div>
+        <p>A single aluminium part with the channel sealed inside it, a shallow pocket that locates the module, and four flanges for mounting. I also modelled the module and assembled the two.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Key decisions</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">1</span><div><b>Six channel runs instead of five</b><span class="t">With an odd number of runs the coolant always exits at the far end. Adding a return run puts both ports on the same end, as required.</span></div></li>
+          <li><span class="n">2</span><div><b>Bolt holes that can't leak</b><span class="t">The module's bolt holes go all the way through the plate. I widened two of the walls between channels so each hole has 3 mm of solid metal around it.</span></div></li>
+          <li><span class="n">3</span><div><b>A pocket that locates the module</b><span class="t">A 0.5 mm deep recess holds the module in place. Its floor is the reference surface for the drawing's tolerances.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>How I tested it</h2>
+      <div class="content">
+        <p>I ran a static simulation with a 100 N load (a 10 kg module) pressing on the recess and the eight flange holes held fixed.</p>
+        <div class="stats">
+          <div class="stat"><span class="v">1.28<small>MPa</small></span><span class="k">Peak stress</span></div>
+          <div class="stat"><span class="v">1.2<small>µm</small></span><span class="k">Max bending</span></div>
+          <div class="stat"><span class="v">215</span><span class="k">Factor of safety</span></div>
+        </div>
+        <div class="pair">
+          <figure>
+            <div class="shot"><img src="images/08_sim_stress.png" alt="Stress plot, highest at the flange bolt holes" data-cap="Von Mises stress. Bending is exaggerated about 17,000× so it is visible."></div>
+            <figcaption>Stress: highest at the flange bolts.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="images/09_sim_displacement.png" alt="Displacement plot, largest at the centre of the recess" data-cap="Displacement: the plate bends most at the centre, by 1.2 µm."></div>
+            <figcaption>Bending: largest at the centre.</figcaption>
+          </figure>
+        </div>
+        <p><b>Result:</b> the plate is far stronger than this load needs. The peak stress is under 0.5% of what the aluminium can take.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Thermal check</h2>
+      <div class="content">
+        <p>Strength was never the hard part. The real job is keeping the electronics cool. I assumed a 300 W module and 2 L/min of water, and estimated the channel's convection coefficient with a standard pipe-flow correlation (Gnielinski): <b>h ≈ 2100 W/m²·K</b>. A hand calc bracketed the plate at 30–38 °C. I then ran a steady-state thermal study in SOLIDWORKS with the 300 W on the module face and that convection on the 48 channel walls.</p>
+        <div class="pair">
+          <figure>
+            <div class="shot"><img src="images/10_thermal_iso.png" alt="Temperature plot of the cold plate: hottest under the module, cooler toward the edges" data-cap="Temperature at 300 W (scale in kelvin: 309.8 K = 36.7 °C). The small dark markers are SOLIDWORKS' heat-load symbols."></div>
+            <figcaption>Hottest under the module: 36.7 °C peak.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="images/11_thermal_top.png" alt="Top view of the temperature plot showing warm bands between channel runs" data-cap="From above: the warm bands sit over the ribs between channel runs, where heat has the furthest to travel."></div>
+            <figcaption>Warm bands sit over the ribs between channel runs.</figcaption>
+          </figure>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="v">36.7<small>°C</small></span><span class="k">Peak plate temperature</span></div>
+          <div class="stat"><span class="v">11<small>°C</small></span><span class="k">Above the coolant</span></div>
+          <div class="stat"><span class="v">0.2<small>%</small></span><span class="k">Change on mesh refinement</span></div>
+        </div>
+        <p><b>Result:</b> the FEA landed inside my hand-calc range, near the bound where heat stays under the module, as expected. Power modules are commonly kept well below 80–100 °C, so there's a lot of margin. In a real system the thermal pad between the module and the plate would be the weak link, so that's what I'd model next.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>The drawing</h2>
+      <div class="content">
+        <figure>
+          <div class="shot"><img src="images/07_drawing.png" alt="A3 engineering drawing of the cold plate with dimensions, tolerances and title block" data-cap="A3 drawing: four views, 20 dimensions, datums A/B/C, flatness 0.05 and position Ø0.1."></div>
+          <figcaption>A3 drawing with dimensions, GD&amp;T and title block. Click to enlarge.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>What I'd do next</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">→</span><div><b>Make it buildable</b><span class="t">A sealed internal channel can't be machined in one piece. I'd split it into a base with an open channel and a lid sealed with an O-ring.</span></div></li>
+          <li><span class="n">→</span><div><b>Add threaded ports</b><span class="t">Standard G1/4 threads so off-the-shelf fittings screw in.</span></div></li>
+          <li><span class="n">✓</span><div><b>Pressure drop (done by hand)</b><span class="t">About 1.2 kPa (0.17 psi) at 2 L/min. The five U-turns cost more than the straight runs, but any small pump handles it.</span></div></li>
+          <li><span class="n">→</span><div><b>Model the thermal pad</b><span class="t">The interface layer under the module usually adds more temperature rise than the plate itself.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="p-foot">
+      <a class="back" href="#home" style="margin-top:0">← All projects</a>
+      <div class="tags"><span>Part modelling</span><span>Assembly</span><span>GD&amp;T</span><span>Static FEA</span><span>DFM</span></div>
+    </div>
+  </main>
+
+  <!-- =================== PROJECT: BRAKE PEDAL =================== -->
+  <main id="view-brake-pedal" hidden>
+    <a class="back" href="#home">← All projects</a>
+
+    <div class="p-head">
+      <div class="eyebrow">Project · Vehicle design · 2026</div>
+      <h1>Race-Car Brake Pedal</h1>
+      <p class="lede">The requirement: a race-car brake pedal must survive a 2000 N push from the driver. I designed a machined aluminium pedal, sized it with hand calculations, then used FEA to find and fix the weak spots the hand calcs couldn't see.</p>
+    </div>
+
+    <figure class="hero">
+      <div class="shot"><img src="images/p01_pedal_trimetric.png" style="object-fit:contain;background:#e4e4e4" alt="Brake pedal lying horizontal: pivot on the left, master-cylinder clevis tab underneath, foot pad on the right" data-cap="Final design (v4): pivot on the left, master-cylinder clevis tab below it, foot pad on the right."></div>
+      <figcaption>The driver pushes the foot pad. The pedal pivots on the left and pushes the master cylinder through the small tab.</figcaption>
+    </figure>
+
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Design, hand calcs, FEA, drawing</dd></div>
+      <div><dt>Tools</dt><dd>SOLIDWORKS 2026 + Simulation</dd></div>
+      <div><dt>Material</dt><dd>7075-T6 aluminium, 1/2" plate</dd></div>
+      <div><dt>Size · Mass</dt><dd>265 × 57 × 70 mm · 319 g</dd></div>
+    </dl>
+
+    <section class="block">
+      <h2>The problem</h2>
+      <div class="content">
+        <p>The brake pedal is one of the most safety-critical parts on a race car, so I designed it to withstand a 2000 N driver push. I set myself a factor of safety of 2 against yield at that load, and wanted the pedal as light as possible.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Hand calculations</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">1</span><div><b>Lever statics</b><span class="t">The foot pad is 222.5 mm from the pivot and the master-cylinder pin is 45 mm from it, a 4.94 : 1 pedal ratio. Moments about the pivot mean 2000 N at the foot becomes <b style="display:inline">9.9 kN</b> on the pushrod, with 7.9 kN through the pivot bolt.</span></div></li>
+          <li><span class="n">2</span><div><b>Tapered arm</b><span class="t">The bending moment is largest near the pivot and zero at the foot pad, so the arm tapers from 36 mm wide down to 18 mm. That keeps the bending stress (σ = Mc/I) roughly even along its length, with no wasted material.</span></div></li>
+          <li><span class="n">3</span><div><b>Joints</b><span class="t">Bearing stress in the pin holes, tear-out of the clevis boss and shear in the pin all came out at a factor of safety of 3.8 or more.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>FEA and redesign</h2>
+      <div class="content">
+        <p>Set-up: the pivot hole is a hinge (free to rotate), the master-cylinder hole is held only along the pushrod's axis, and 2000 N pushes on the foot pad. The reaction forces add up to exactly 2000 N, and I refined the mesh three times until the peak stress stopped changing.</p>
+        <div class="pair">
+          <figure>
+            <div class="shot"><img src="images/p02_stress_v1.png" alt="Version 1 stress plot with red hot spots at the clevis tab corner and the ends of a long slot" data-cap="v1: 357 MPa at the tight tab corner, plus hot spots at the ends of the long slot. Factor of safety 1.42."></div>
+            <figcaption>v1: FOS 1.42. Hot spots at the tab corner and the long slot.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="images/p03_stress_v4.png" alt="Version 4 stress plot with stress spread evenly along the arm" data-cap="v4: stress spread along the arm, peak 199 MPa. Factor of safety 2.54."></div>
+            <figcaption>v4: FOS 2.54. Stress spread evenly.</figcaption>
+          </figure>
+        </div>
+        <ol class="points">
+          <li><span class="n">v1</span><div><b>FOS 1.42 ✗ (hand calc predicted 2.66)</b><span class="t">Where the arm is plain, FEA matched my beam calculation within a few percent. But the tight corner where the 9.9 kN tab joins the arm, and the thin walls beside a long slot, concentrated the stress.</span></div></li>
+          <li><span class="n">v2</span><div><b>FOS 1.72 ✗</b><span class="t">Wider tab with bigger fillets, and the long slot replaced by short ones. The slot problem was fixed, but the tab corner was still too high.</span></div></li>
+          <li><span class="n">v3</span><div><b>FOS 1.85 ✗</b><span class="t">The tab's top edge now tapers smoothly into the arm. The hot spot moved instead of disappearing: the arm itself was simply too thin there.</span></div></li>
+          <li><span class="n">v4</span><div><b>FOS 2.54 ✓ (319 g)</b><span class="t">Arm widened at the pivot, where the moment is highest, and the slots moved clear of the taper.</span></div></li>
+        </ol>
+        <div class="stats">
+          <div class="stat"><span class="v">199<small>MPa</small></span><span class="k">Peak stress (v4)</span></div>
+          <div class="stat"><span class="v">2.54</span><span class="k">Factor of safety</span></div>
+          <div class="stat"><span class="v">2.8<small>mm</small></span><span class="k">Pad deflection at 2000 N</span></div>
+        </div>
+        <p><b>What I learned:</b> hand calcs tell you how big to make the part. FEA tells you where it will actually crack. Every hot spot was at a corner or the end of a hole: places beam theory treats as smooth.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>The drawing</h2>
+      <div class="content">
+        <figure>
+          <div class="shot"><img src="images/p04_drawing.png" alt="A3 engineering drawing of the brake pedal" data-cap="A3 drawing at 1:1: profile, foot-pad side and end views; H7 pivot bore for a press-fit bushing; datums A and B; position and perpendicularity tolerances."></div>
+          <figcaption>A3 drawing at 1:1 with an H7 bushing bore, datums and GD&amp;T. Click to enlarge.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>What I'd do next</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">→</span><div><b>Bolt-on foot pad</b><span class="t">A pad machined as part of the pedal has to be cut from a thick block. A separate bolted pad would waste far less material and allow adjustment for each driver.</span></div></li>
+          <li><span class="n">✓</span><div><b>Fatigue check (done by hand)</b><span class="t">A pedal is pressed thousands of times. Using Marin factors and the Goodman line, the fatigue safety factor is 1.7 at a hard-braking 1000 N. Even 2000 N on every press gives an estimated life of about 10⁸ cycles, far beyond a car's life. The static 2000 N case is what sizes the pedal. Next I'd confirm it with a fatigue study or a test.</span></div></li>
+          <li><span class="n">→</span><div><b>Size with the brake system</b><span class="t">A lower pedal ratio would cut the 9.9 kN pushrod force, if master-cylinder sizing and brake bias allow it.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="p-foot">
+      <a class="back" href="#home" style="margin-top:0">← All projects</a>
+      <div class="tags"><span>Statics</span><span>Beam bending</span><span>Static FEA</span><span>Stress concentrations</span><span>GD&amp;T</span></div>
+    </div>
+  </main>
+
+  <!-- =================== PROJECT: BAJA PIVOT BRACKET =================== -->
+  <main id="view-baja-bracket" hidden>
+    <a class="back" href="#home">← All projects</a>
+    <div class="p-head">
+      <div class="eyebrow">Personal project for Baja SAE (manufacturing team) · Dec 2026</div>
+      <h1>Pedal-Box Pivot Bracket</h1>
+      <p class="lede">My <a href="#brake-pedal">brake pedal</a> needs something on the frame to pivot on. This bracket is that mount, designed the way a manufacturing team builds it: laser-cut flat, bent on a press brake, and welded to the frame.</p>
+    </div>
+    <figure class="hero">
+      <div class="shot"><img src="images/k01_bracket_trimetric.png" style="object-fit:contain;background:#e4e4e4" alt="Bent U-channel bracket with two tapered ears, R10 rounded tops and a pivot hole" data-cap="Final (v2): one 1/8-inch 4130 blank, two press-brake bends, M8 pivot bolt in double shear."></div>
+      <figcaption>One flat blank, two bends. The pedal's pivot bolt passes through both ears (double shear).</figcaption>
+    </figure>
+    <dl class="facts">
+      <div><dt>Load</dt><dd>7,889 N pivot reaction (from my pedal calcs)</dd></div>
+      <div><dt>Tools</dt><dd>SOLIDWORKS + Simulation, hand calcs</dd></div>
+      <div><dt>Material</dt><dd>1/8" 4130 steel, normalized</dd></div>
+      <div><dt>Size · mass</dt><dd>50 × 25.6 × 47 mm · 99.8 g</dd></div>
+    </dl>
+    <section class="block">
+      <h2>Design for the shop</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">1</span><div><b>Bent, not welded together</b><span class="t">A U-channel from one laser-cut blank means two bends and no welds on the ears. That gives fewer weld-distortion problems and holes that stay aligned.</span></div></li>
+          <li><span class="n">2</span><div><b>Real bend radii</b><span class="t">Inside radius R3 (about one material thickness), which a press brake can actually make without cracking the steel.</span></div></li>
+          <li><span class="n">3</span><div><b>Double shear</b><span class="t">The M8 bolt is supported on both sides of the pedal, which halves the shear on the bolt and stops the pedal from twisting.</span></div></li>
+        </ol>
+      </div>
+    </section>
+    <section class="block">
+      <h2>Analysis and the bug I caught</h2>
+      <div class="content">
+        <p>The hand calcs gave 147 MPa ear bending at the root, 147 MPa hole bearing, and 79 MPa tear-out shear for v1. In the FEA the base is fixed (the weld) and the 7,889 N goes into the two bores.</p>
+        <p><b>The reaction forces summed to 15,778 N, twice the load.</b> SOLIDWORKS applies a force to multiple faces <i>per face</i> by default. Checking the reactions caught it, and I fixed it by splitting the load per bore.</p>
+        <div class="pair">
+          <figure>
+            <div class="shot"><img src="images/k02_bracket_stress.png" alt="Stress plot of the bracket" data-cap="v2 von Mises at 7,889 N. The red/green spots at the fixed base edges are singularities: they grew 593 → 858 MPa with mesh refinement while deflection stayed at 0.086–0.088 mm."></div>
+            <figcaption>v2 stress. The hot spots at the fixed edges are singularities.</figcaption>
+          </figure>
+          <div class="stats" style="grid-template-columns:1fr;align-content:start">
+            <div class="stat"><span class="v">1.55 → 2.44</span><span class="k">Min FOS, v1 → v2</span></div>
+            <div class="stat"><span class="v">297 → 189<small>MPa</small></span><span class="k">Ear root stress</span></div>
+            <div class="stat"><span class="v">99.8<small>g</small></span><span class="k">Mass</span></div>
+          </div>
+        </div>
+        <p><b>v1 failed (FOS 1.55)</b> at the ear root, where the ear meets the bend. That's about 2× my beam calc, a stress concentration beam theory can't see, the same lesson as the pedal. <b>v2 widened the ear base from 40 to 50 mm</b>, since bending stress scales with width², and still uses cheap 1/8" stock. Min FOS is now 2.44. That's converged: across 2.0 / 1.2 / 0.8 mm meshes the ear root reads 186 → 189 → 189 MPa, while the fixed-corner "peak" climbs 593 → 858 → 1,059 MPa, which marks it as a singularity.</p>
+        <p><b>Fatigue (hand calc, Goodman):</b> 4130 steel has a true endurance limit (about 226 MPa after Marin factors). That gives n = 3.66 at a hard-braking 1000 N and 1.83 even at 2000 N on every press, so effectively infinite life. The base welds are the fatigue weak point, which is why no welds go on the ears.</p>
+      </div>
+    </section>
+    <section class="block">
+      <h2>The shop drawing</h2>
+      <div class="content">
+        <figure>
+          <div class="shot"><img src="images/k03_bracket_drawing.png" alt="A3 shop drawing of the pivot bracket with front, side and isometric views and manufacturing notes" data-cap="A3 at 2:1: hole, R10 tops, 35 pivot height and 50 base, plus notes for cutting, bending with inside R3, a pin-gauge alignment check, and welding the base only."></div>
+          <figcaption>A3 at 2:1 with the cut / bend / weld notes the shop needs. Click to enlarge.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="block">
+      <h2>What I'd do next</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">→</span><div><b>Model the frame tube and weld</b><span class="t">Replace the fixed face with the actual tube and weld, for realistic stiffness at the root.</span></div></li>
+          <li><span class="n">→</span><div><b>Match the Baja team's layout</b><span class="t">Get the team's real pedal-box geometry and loads, then make and test one in the shop.</span></div></li>
+        </ol>
+      </div>
+    </section>
+    <div class="p-foot">
+      <a class="back" href="#home" style="margin-top:0">← All projects</a>
+      <div class="tags"><span>Sheet metal</span><span>Static FEA</span><span>Reaction checks</span><span>DFM</span></div>
+    </div>
+  </main>
+
+  <!-- =================== PROJECT: ROBOT ARM =================== -->
+  <main id="view-robot-arm" hidden>
+    <a class="back" href="#home">← All projects</a>
+    <div class="p-head">
+      <div class="eyebrow">Personal project · Dec 2026</div>
+      <h1>4-DOF Desktop Robot Arm</h1>
+      <p class="lede">A desktop arm that anyone with a 3D printer can build: base yaw, shoulder, elbow and a gripper, driven by hobby servos. I designed it to lift a 100 g object at about 300 mm reach, and I sized every servo with hand calcs before trusting the CAD.</p>
+    </div>
+    <figure class="hero">
+      <div class="shot"><img src="images/r01_arm_trimetric.png" style="object-fit:contain;background:#e4e4e4" alt="Robot arm assembly in its worst-case horizontal pose" data-cap="Full SOLIDWORKS assembly, shown in the worst pose (arm straight out). 6 printable parts, 4 servos, 0 interferences."></div>
+      <figcaption>Shown in the worst pose for torque: arm straight out. The interference check found 0 clashes across the 10 components.</figcaption>
+    </figure>
+    <dl class="facts">
+      <div><dt>Payload · reach</dt><dd>100 g · about 300 mm</dd></div>
+      <div><dt>Actuators</dt><dd>3× MG996R, 1× SG90</dd></div>
+      <div><dt>Material</dt><dd>PLA (design for FDM), M3 screws</dd></div>
+      <div><dt>Tools</dt><dd>SOLIDWORKS assembly + Simulation, hand calcs</dd></div>
+    </dl>
+    <section class="block">
+      <h2>Layout decisions</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">1</span><div><b>Flat printed links bolted to servo horns</b><span class="t">Each link is a 6 mm PLA plate that prints flat with no supports. It mounts to the servo's round horn with a Ø3.4 centre screw and 4 screws on an Ø18 circle.</span></div></li>
+          <li><span class="n">2</span><div><b>Elbow servo through a window in the upper arm</b><span class="t">The servo body drops through a window and its flange screws to the link. Its 55 g sits close to the shoulder, which cuts the torque the shoulder servo has to hold.</span></div></li>
+          <li><span class="n">3</span><div><b>Simple claw gripper</b><span class="t">An SG90 swings one jaw against a fixed jaw. 3.75 N of squeeze with μ ≈ 0.4 holds the 100 g payload at a safety factor of 3.1.</span></div></li>
+        </ol>
+        <figure>
+          <div class="shot"><img src="images/r02_arm_front.png" style="object-fit:contain;background:#e4e4e4" alt="Front view of the arm" data-cap="Front view: shoulder axis 112 mm above the desk, 120 mm upper arm, 120 mm forearm, servo gripper at the end."></div>
+          <figcaption>Front view: 120 mm + 120 mm links, shoulder 112 mm above the desk.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="block">
+      <h2>Servo sizing: the hand calc that set the payload</h2>
+      <div class="content">
+        <p>Torque is weight × horizontal distance, summed over everything past the joint, with the arm straight out (the worst case). PLA part masses come from SOLIDWORKS mass properties; servo masses come from the datasheets. My rule: <b>never hold more than 50% of a servo's stall torque</b>, because servos overheat near stall.</p>
+        <div class="stats">
+          <div class="stat"><span class="v">0.54<small>N·m</small></span><span class="k">Shoulder, margin 2.0 (the limit)</span></div>
+          <div class="stat"><span class="v">0.26<small>N·m</small></span><span class="k">Elbow, margin 4.1</span></div>
+          <div class="stat"><span class="v">100<small>g</small></span><span class="k">Payload rating</span></div>
+        </div>
+        <p>The shoulder sits right at 50% of the MG996R's 1.08 N·m stall torque. <b>The servo, not the plastic, sets the payload.</b></p>
+      </div>
+    </section>
+    <section class="block">
+      <h2>FEA on the upper arm: v1 → v2</h2>
+      <div class="content">
+        <p>The upper arm carries everything past the shoulder, so it got the FEA. It is fixed at the shoulder-horn screws, and the elbow servo pushes on its 4 screw holes with the outboard weight plus its holding torque (as a force couple), all ×2 for start/stop jerks. <b>Check: the reaction at the horn was exactly the 4.44 N I applied.</b></p>
+        <div class="pair">
+          <figure>
+            <div class="shot"><img src="images/r03_arm_stress_v1.png" alt="v1 stress plot" data-cap="v1 von Mises. The thin 6 mm strips beside the servo window bend, and the peak sits at the window's sharp corner."></div>
+            <figcaption>v1: the thin strips beside the window do most of the bending.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="images/r04_arm_stress_v2.png" alt="v2 stress plot" data-cap="v2 von Mises: wider 40 mm end, 10 mm strips, R1 corner reliefs. Peak 3.9 MPa, FOS 12.8."></div>
+            <figcaption>v2: wider end and rounded window corners.</figcaption>
+          </figure>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="v">6.9 → 12.8</span><span class="k">FOS, v1 → v2</span></div>
+          <div class="stat"><span class="v">0.41 → 0.23<small>mm</small></span><span class="k">Elbow deflection (−43%)</span></div>
+          <div class="stat"><span class="v">+6<small>g</small></span><span class="k">Cost: shoulder torque +1%</span></div>
+        </div>
+        <p><b>The v1 peak kept climbing as I refined the mesh</b> (5.0 → 5.7 → 7.2 MPa). That meant a singularity at the sharp window corner, not a real stress. R1 corner reliefs made it settle (3.4–3.9 MPa). Strength was never the problem; stiffness was. So I widened the elbow end from 32 to 40 mm.</p>
+        <p><b>Hand calc vs FEA:</b> plain beam theory (σ = Mc/I) missed by up to 48% along the lightening slot. The slot splits the link into two thin strips, and the shear makes each strip bend on its own, like a small frame. Adding that term brought my hand calc within 5% of the FEA at every station.</p>
+      </div>
+    </section>
+    <section class="block">
+      <h2>The drawing</h2>
+      <div class="content">
+        <figure>
+          <div class="shot"><img src="images/r05_arm_drawing.png" alt="A3 drawing of the upper arm link" data-cap="A3 drawing of the upper arm: horn and servo hole patterns, window with R1 reliefs, ±0.2 general tolerance for FDM, and print notes."></div>
+          <figcaption>Tolerances set to what FDM printing can actually hold (±0.2), plus print settings. Click to enlarge.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="block">
+      <h2>What I'd do next</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">→</span><div><b>Add a thrust bearing under the turntable</b><span class="t">Right now the base servo's own bearing takes the arm's tipping moment. A lazy-susan bearing between the tower and the turntable would carry it instead.</span></div></li>
+          <li><span class="n">→</span><div><b>Print it and test it</b><span class="t">Print the upper arm, hang the 2× load at the elbow, and check the deflection against the 0.23 mm the FEA predicts.</span></div></li>
+        </ol>
+      </div>
+    </section>
+    <div class="p-foot">
+      <a class="back" href="#home" style="margin-top:0">← All projects</a>
+      <div class="tags"><span>Assembly design</span><span>Servo sizing</span><span>Static FEA</span><span>Design for 3D printing</span></div>
+    </div>
+  </main>
+
+  <!-- =================== PROJECT: TEAM TURBINE (ENGE 1216) =================== -->
+  <main id="view-team-turbine" hidden>
+    <a class="back" href="#home">← All projects</a>
+
+    <div class="p-head">
+      <div class="eyebrow">Team project · ENGE 1216 (Foundations of Engineering) · Fall 2026 · Team 83-01, 6 members</div>
+      <h1>Hybrid Savonius–Darrieus Wind Turbine</h1>
+      <p class="lede">A small vertical-axis turbine for rooftops and balconies in Santorini, Greece, shaped like a classical column so it fits the island's architecture. On the team I ran the CFD, wrote the Python analysis tools, and owned the project schedule and final presentation.</p>
+    </div>
+
+    <figure class="hero">
+      <div class="shot"><img src="images/t01_turbine_cad.jpg" style="object-fit:contain;background:#e4e4e4" alt="Hybrid turbine CAD: Savonius core under a dome, three Darrieus blades around it, on a column-like shaft" data-cap="Team CAD model: a three-blade Savonius core for self-starting, Darrieus blades around it for power at speed."></div>
+      <figcaption>Team CAD model. The Savonius core starts the rotor in light wind; the outer Darrieus blades make power once it's spinning.</figcaption>
+    </figure>
+
+    <dl class="facts">
+      <div><dt>My role</dt><dd>CFD, programming, Gantt chart, final PowerPoint</dd></div>
+      <div><dt>Tools I used</dt><dd>SOLIDWORKS Flow Simulation, Python, MATLAB, PowerPoint</dd></div>
+      <div><dt>Team</dt><dd>6 members · ENGE 1216</dd></div>
+      <div><dt>Size</dt><dd>Full size 1.2 m × Ø0.9 m · prototype 2 ft 3 in tall</dd></div>
+    </dl>
+
+    <section class="block">
+      <h2>The problem</h2>
+      <div class="content">
+        <p>The goal was a turbine that makes useful renewable power on Santorini rooftops without spoiling the island's look, which its tourism depends on. It had to spin about a vertical axis and fit on a roof or balcony: under 1.5 m tall and under 1 m² of footprint. The team weighted five criteria:</p>
+        <ul>
+          <li>looks and power output, 25% each;</li>
+          <li>low-wind start-up, 20%;</li>
+          <li>weight and ease of building, 15%;</li>
+          <li>safety and noise, 15%.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>My part 1: CFD</h2>
+      <div class="content">
+        <p>I used <b>SOLIDWORKS Flow Simulation</b> to see how wind speed changes shaft torque and airflow. The rotor was the class Savonius model (22 in end plates, 11 in blades), held at one angle in a steady crosswind. Every run used the same 6.50 × 3.38 × 3.45 m air domain and a level-3 mesh of about 114,000 cells, so any change in torque came from the wind speed alone.</p>
+        <div style="display:grid;gap:8px;max-width:560px">
+          <div style="display:grid;grid-template-columns:5.5em 1fr 5em;gap:10px;align-items:center"><span>4.5 m/s</span><span style="background:var(--accent-wash)"><i style="display:block;height:18px;width:19.2%;background:var(--accent)"></i></span><b>0.091 N·m</b></div>
+          <div style="display:grid;grid-template-columns:5.5em 1fr 5em;gap:10px;align-items:center"><span>6.0 m/s</span><span style="background:var(--accent-wash)"><i style="display:block;height:18px;width:34.1%;background:var(--accent)"></i></span><b>0.162 N·m</b></div>
+          <div style="display:grid;grid-template-columns:5.5em 1fr 5em;gap:10px;align-items:center"><span>10 m/s</span><span style="background:var(--accent-wash)"><i style="display:block;height:18px;width:100%;background:var(--accent)"></i></span><b>0.475 N·m</b></div>
+          <span style="color:var(--muted);font-size:14px">Shaft torque from the CFD, at the same angle, domain and mesh for every run.</span>
+        </div>
+        <p><b>Sanity check:</b> if blade force scales with wind speed squared, torque should rise (10/4.5)² ≈ 4.9× from 4.5 to 10 m/s. The CFD gave 0.475 ÷ 0.091 ≈ 5.2×, close to it. The small gap is likely the level-3 mesh not fully capturing flow separation at the blade edges. A mesh-independence check would settle it.</p>
+        <p><b>Honest limit:</b> one fixed angle is only a snapshot, because the torque on a vertical-axis rotor changes as it turns. It also doesn't include our Darrieus blades. Full rotating CFD of the hybrid rotor is the next step.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>My part 2: Python tools</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">1</span><div><b>hybrid_performance.py</b><span class="t">Turns test data (wind speed, RPM, torque) into shaft power P = τω, tip-speed ratio and power coefficient Cp = P / (½ρAV³). It flags anything above the Betz limit (16/27) as a likely units or set-up error. Example: 6 m/s, 300 RPM, 0.095 N·m gives 2.99 W and Cp 0.125.</span></div></li>
+          <li><span class="n">2</span><div><b>energy_estimator.py</b><span class="t">A tool a homeowner can run: enter your wind speed and number of turbines, and get kWh per day. Two full-size turbines at 7 m/s give about <b>1.63 kWh/day, 6–8% of a typical 20–29 kWh/day need</b>.</span></div></li>
+        </ol>
+        <p>We deliberately had the estimator report the <i>share</i> of a household's need, not "power your home". The NSPE code of ethics requires truthful public statements, and over-selling a supplement as a replacement would mislead buyers.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>My part 3: schedule and presentation</h2>
+      <div class="content">
+        <p>I built the team's <b>Gantt chart</b> to sequence design, build, testing and reporting across six people, and put together the <b>final PowerPoint</b> presentation.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>The prototype</h2>
+      <div class="content">
+        <div class="pair">
+          <figure>
+            <div class="shot"><img src="images/t03_prototype_early.jpg" alt="Early cardboard and tape Savonius prototype on a wooden dowel" data-cap="Early small-scale prototype used for the first fan tests."></div>
+            <figcaption>Early fan-test prototype.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="images/t02_prototype_frith.jpg" alt="Final hybrid prototype with white blades and a blue dome in the Frith Lab test rig" data-cap="Final prototype in the Frith Lab rig: wood end plates, vinyl-covered acrylic Savonius blades, wire-stiffened vinyl Darrieus blades."></div>
+            <figcaption>Final prototype in the Frith Lab rig.</figcaption>
+          </figure>
+        </div>
+        <p>The team built the final prototype in the <b>Frith Lab</b>:</p>
+        <ul>
+          <li>wood end plates;</li>
+          <li>vinyl-covered acrylic Savonius blades;</li>
+          <li>wire-stiffened vinyl Darrieus blades.</li>
+        </ul>
+        <p>In fan tests it <b>started on its own and ran at 10–12 RPM</b> with no noticeable vibration. Building it taught lessons CAD couldn't: keeping the blades symmetric, holding flexible vinyl in shape, and cutting friction in the bearing.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>What I'd do next</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">→</span><div><b>Rotating CFD of the full hybrid rotor</b><span class="t">Include the Darrieus blades and sweep the rotor angle, with a mesh-independence check.</span></div></li>
+          <li><span class="n">→</span><div><b>Measure the real Cp</b><span class="t">Put a generator and load on the prototype, run its data through hybrid_performance.py, and replace the assumed Cp of 0.15.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="p-foot">
+      <a class="back" href="#home" style="margin-top:0">← All projects</a>
+      <div class="tags"><span>CFD</span><span>Python</span><span>Engineering ethics</span><span>Project scheduling</span><span>Teamwork</span></div>
+    </div>
+  </main>
+
+  <!-- =================== PROJECT: HELIX BLOOM =================== -->
+  <main id="view-helix-bloom" hidden>
+    <a class="back" href="#home">← All projects</a>
+
+    <div class="p-head">
+      <div class="eyebrow">Individual design assignment · ENGE 1216 · Fall 2026 · my own concept, before the <a href="#team-turbine">team turbine</a></div>
+      <h1>Helix Bloom Wind Turbine</h1>
+      <p class="lede">A small wind turbine meant to sit on a city rooftop or balcony and help run the air conditioning. My team's brief put being quiet and looking good ahead of raw power, so I designed a twisted, three-blade vertical-axis rotor shaped like a flower.</p>
+    </div>
+
+    <figure class="hero">
+      <div class="shot"><img src="images/h01_helix_assembly.png" style="object-fit:contain;background:#e4e4e4" alt="SOLIDWORKS assembly: three twisted blades between two end caps on a wooden shaft" data-cap="SOLIDWORKS assembly: three lofted blades, two end caps with a hub and lightening cut-outs, and a shaft."></div>
+      <figcaption>The final SOLIDWORKS assembly: three twisted blades, two end caps and a shaft.</figcaption>
+    </figure>
+
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Individual design within team 83-01</dd></div>
+      <div><dt>Tools</dt><dd>Sketching, paper prototype, SOLIDWORKS</dd></div>
+      <div><dt>Materials</dt><dd>Prototype: cardstock, cardboard, skewer · CAD: PVC, pine</dd></div>
+      <div><dt>Size</dt><dd>About 9 in tall × 5.5 in wide; 7 in blades</dd></div>
+    </dl>
+
+    <section class="block">
+      <h2>The problem</h2>
+      <div class="content">
+        <p>Our team's scope was a quiet, compact turbine that could help power air conditioning for a small restaurant, shop or apartment in a European city. The stakeholders were the owners, the neighbours and the city planners, so it had to be quiet, fit in small spaces and look good next to historic buildings.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Sketch → prototype → CAD</h2>
+      <div class="content">
+        <div class="pair">
+          <figure>
+            <div class="shot"><img src="images/h02_sketch.png" alt="Notebook sketches of the turbine with dimensions and labelled materials" data-cap="Hand sketches: front view with a 7 in blade height, 5.5 in width and Ø2.5 in end caps; top view with blades 120° apart; one blade twisting 75°."></div>
+            <figcaption>1. Hand sketches with the key dimensions.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="images/h03_paper_prototype.png" alt="Paper prototype: white cardstock blades taped between two cardboard discs on a wooden skewer" data-cap="Rapid prototype: hand-twisted cardstock blades taped between cardboard discs, with a wooden skewer for the axle."></div>
+            <figcaption>2. Paper prototype, tested in front of a fan.</figcaption>
+          </figure>
+        </div>
+        <p>I tested the prototype by blowing on it and setting it in front of a small fan. It turned on its own, which showed the curved blades catch the wind. It spun unevenly, though, because hand-twisted blades are never identical. That is the problem the CAD model fixes.</p>
+        <p>In SOLIDWORKS I modelled three parts and assembled them:</p>
+        <ul>
+          <li>a blade, lofted through four cross-sections that each turn 25° more than the one below, for a smooth 75° twist;</li>
+          <li>an end cap with a centre hub and three lightening cut-outs;</li>
+          <li>a shaft.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Key decisions</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">1</span><div><b>Drag-based vertical-axis rotor</b><span class="t">It takes wind from any direction, which suits gusty city air, and its low tip speed keeps it quiet. The trade-off is lower efficiency than lift-based turbines, which the brief accepted because quiet came first.</span></div></li>
+          <li><span class="n">2</span><div><b>75° helical twist</b><span class="t">Some part of each blade always faces the wind, which smooths the torque and helps the rotor start on its own. The trade-off is that twisted blades are harder to make: a hand twist in the prototype, a loft in CAD.</span></div></li>
+          <li><span class="n">3</span><div><b>Three blades, 120° apart</b><span class="t">The rotor stays balanced and gets a more even push than the classic two-blade design, and it gives the three-petal look. The trade-off is more material, and the blades can shade each other.</span></div></li>
+          <li><span class="n">4</span><div><b>Lightened end caps</b><span class="t">The cut-outs lower the rotor's inertia so it starts turning in lighter wind.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>What I'd do next</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">→</span><div><b>3D-print matched blades</b><span class="t">Identical blades would fix the uneven spin seen in the paper prototype.</span></div></li>
+          <li><span class="n">→</span><div><b>Measure it</b><span class="t">Measure RPM against fan speed, and compare two-blade, three-blade and different twist angles.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="p-foot">
+      <a class="back" href="#home" style="margin-top:0">← All projects</a>
+      <div class="tags"><span>Engineering design process</span><span>Rapid prototyping</span><span>SOLIDWORKS lofts</span><span>Assemblies</span></div>
+    </div>
+  </main>
+
+  <!-- =================== PROJECT: WALL BRACKET =================== -->
+  <main id="view-wall-bracket" hidden>
+    <a class="back" href="#home">← All projects</a>
+
+    <div class="p-head">
+      <div class="eyebrow">Project · 3D-printed hardware · 2026</div>
+      <h1>3D-Printed Truss Wall Bracket</h1>
+      <p class="lede">A light bracket that screws to a wall and carries a hanging load at its tip. It is designed to print flat on a hobby 3D printer with no support material.</p>
+    </div>
+
+    <figure class="hero">
+      <div class="shot"><img src="images/b01_bracket_trimetric.png" alt="Wall bracket: a back plate with two screw holes, a horizontal arm, a diagonal strut and a rounded boss with a hanging hole" data-cap="The finished bracket: back plate, arm and diagonal strut form a triangle that ends in the hanging hole."></div>
+      <figcaption>The arm and strut form a triangle, so the load is carried mostly in tension and compression rather than bending.</figcaption>
+    </figure>
+
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Design, analysis, drawing</dd></div>
+      <div><dt>Tools</dt><dd>SOLIDWORKS 2026 + Simulation</dd></div>
+      <div><dt>Material</dt><dd>PLA, FDM printed</dd></div>
+      <div><dt>Size · Mass</dt><dd>110 × 73 × 25 mm · 58.6 g</dd></div>
+    </dl>
+
+    <section class="block">
+      <h2>The problem</h2>
+      <div class="content">
+        <p>Design a bracket that mounts with two or more M4 / #8 screws and holds 50 N (about 5 kg) hanging from a hook feature, with a factor of safety of at least 2. It had to fit within 120 × 80 × 60 mm and suit 3D printing: walls at least 2.5 mm thick, generous fillets, and as little support material as possible.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>What I built</h2>
+      <div class="content">
+        <div class="pair">
+          <figure>
+            <div class="shot"><img src="images/b02_bracket_front.png" alt="Side profile of the bracket" data-cap="The profile: a 6 mm back plate, an 8 mm arm and an 8 mm strut at 40°, meeting at an Ø8 hanging hole."></div>
+            <figcaption>The profile is the whole design: it is drawn once and extruded 25 mm.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="images/b05_drawing.png" alt="A3 engineering drawing of the wall bracket" data-cap="A3 drawing: four views, full dimensions, datum A with flatness 0.2 on the wall face, print notes and title block."></div>
+            <figcaption>A3 drawing with dimensions, GD&amp;T and print notes. Click to enlarge.</figcaption>
+          </figure>
+        </div>
+        <p>A single PLA part: a back plate with two Ø4.5 screw holes 90 mm apart, an arm and a diagonal strut that meet at a rounded boss, and an Ø8 hole the load hangs from. Every inside corner has a fillet and every outside edge has a small chamfer.</p>
+        <p>The whole profile is one 2D sketch extruded 25 mm, so the part is quick to change: moving the hole or the strut angle updates everything downstream, including the simulation and the drawing.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Key decisions</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">1</span><div><b>A triangle instead of a solid gusset</b><span class="t">The strut turns the arm's bending into tension and compression. That means far less plastic for the same stiffness, and the open window keeps print time down.</span></div></li>
+          <li><span class="n">2</span><div><b>The strut aims at the hole</b><span class="t">The strut's centreline passes through the centre of the hanging hole, so the load goes straight down the strut without twisting the arm.</span></div></li>
+          <li><span class="n">3</span><div><b>Print it lying on its side</b><span class="t">Printed flat, the profile lies in the print layers. Layer lines then run along the arm and strut, which avoids the weak direction of FDM parts, and nothing overhangs, so no supports are needed.</span></div></li>
+          <li><span class="n">4</span><div><b>Fillets where stress concentrates</b><span class="t">R4 to R6 fillets at the window corners and where the arm and strut meet the plate. These are the spots where a sharp corner would start a crack.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>How I tested it</h2>
+      <div class="content">
+        <p>I ran a static study in SOLIDWORKS Simulation: 50 N straight down on the upper half of the hanging hole, the screw heads modelled as fixed Ø9 washer rings, and the wall modelled as a rigid surface the plate can press against but not pass through. I refined the mesh three times (2.5, 1.6 and 1.0 mm) to make sure the answer had settled.</p>
+        <div class="stats">
+          <div class="stat"><span class="v">2.3<small>MPa</small></span><span class="k">Peak stress (arm–plate joint)</span></div>
+          <div class="stat"><span class="v">0.03<small>mm</small></span><span class="k">Max deflection</span></div>
+          <div class="stat"><span class="v">21</span><span class="k">Factor of safety</span></div>
+        </div>
+        <div class="pair">
+          <figure>
+            <div class="shot"><img src="images/b03_sim_stress.png" alt="Von Mises stress plot of the bracket, almost entirely low stress" data-cap="Von Mises stress at 50 N. The 5.2 MPa maximum on the scale is a point right at the fixed screw ring, a modelling artefact rather than real stress."></div>
+            <figcaption>Stress at 50 N. The highest real stress is where the arm joins the plate.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="images/b04_sim_displacement.png" alt="Displacement plot, largest at the hanging hole" data-cap="Displacement: the tip moves 0.03 mm under 50 N."></div>
+            <figcaption>Deflection: largest at the tip, 0.03 mm.</figcaption>
+          </figure>
+        </div>
+        <p><b>Result:</b> the factor of safety is about 21 against PLA's 50 MPa yield strength, ten times the required 2. The model reports a higher 5.2 MPa spot right where the screw ring is fixed. I treated that as an artefact of holding a sharp edge perfectly rigid, not a real weak point, and said so in the write-up.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>What I'd do next</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">→</span><div><b>Print it and break it</b><span class="t">Hang weights until it fails and compare with the simulation. Printed PLA is weaker than the solid-material data, especially between layers.</span></div></li>
+          <li><span class="n">→</span><div><b>Take material out</b><span class="t">A factor of safety of 21 means the part is over-built. Thinner members or a lower infill would save plastic and print time while still clearing 2.</span></div></li>
+          <li><span class="n">→</span><div><b>Check long-term creep</b><span class="t">PLA slowly sags under constant load, especially when warm, so a hanging bracket should be checked over weeks, not just once.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="p-foot">
+      <a class="back" href="#home" style="margin-top:0">← All projects</a>
+      <div class="tags"><span>Design for 3D printing</span><span>Static FEA</span><span>Mesh convergence</span><span>GD&amp;T</span></div>
+    </div>
+  </main>
+
+
+  <!-- =================== PROJECT: ROOM COOLING LOAD =================== -->
+  <main id="view-room-load" hidden>
+    <a class="back" href="#home">&larr; All projects</a>
+
+    <div class="p-head">
+      <div class="eyebrow">Project &middot; Building HVAC &middot; December 2026</div>
+      <h1>Room Cooling Load: Hand Calc vs Revit</h1>
+      <p class="lede">How much cooling does one room actually need? I answered it twice for my own bedroom &mdash; once with a tape measure and ASHRAE&rsquo;s hand method, once with Revit&rsquo;s load analysis &mdash; and then worked out why the two answers disagree.</p>
+    </div>
+
+    <figure class="hero">
+      <div class="shot"><img src="images/m01_sheet_m101.jpg" alt="Drawing sheet M-101: mechanical floor plan of one room at quarter-inch scale, with a supply duct, a grille and a load summary table" data-cap="Sheet M-101, drawn in Revit at 1/4 inch = 1 foot. Marked Study &ndash; Not for Construction, because it is."></div>
+      <figcaption>Sheet M-101. One room, one supply branch, and the load it was sized from.</figcaption>
+    </figure>
+
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Measurement, hand calculation, Revit model, sheet</dd></div>
+      <div><dt>Tools</dt><dd>Revit 2027, Python, ASHRAE Fundamentals Ch. 28</dd></div>
+      <div><dt>Room</dt><dd>13&prime;-6&Prime; &times; 11&prime;-6&Prime; &times; 8&prime;-0&Prime; &middot; 155 ft&sup2;</dd></div>
+      <div><dt>The two answers</dt><dd>3,918 Btu/h by hand &middot; 4,386 Btu/h in Revit</dd></div>
+    </dl>
+
+    <section class="block">
+      <h2>The problem</h2>
+      <div class="content">
+        <p>Cooling equipment is picked from a load calculation, and the load calculation is mostly arithmetic on table lookups &mdash; the kind of work an MEP intern is handed in week one. I wanted to do it for real rather than read about it, so I picked the smallest honest scope: one room I could measure myself, end to end, from tape measure to drawing sheet.</p>
+        <p>The point was never the model. It was to get <b>two independent answers</b> and be able to explain the gap between them &mdash; the same thing I did on my brake pedal, where my hand calculation said FOS 2.66 and FEA said 1.42.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>What I built</h2>
+      <div class="content">
+        <p>Four things: a measured field sheet, a hand cooling load worked by the ASHRAE CLTD/SCL method, a Revit model of the same room with its own load analysis, and a written comparison of the two.</p>
+        <p>The hand calculation is also a short Python script, so the whole thing can be re-run and the inputs changed one at a time. It refuses to run until real measurements are entered &mdash; there are no placeholder numbers in it that could be mistaken for data.</p>
+        <p>Weather comes from the ASHRAE design conditions for station <b>WMO 724113, Virginia Tech / Montgomery Executive</b>, at 2,132 ft: 1% cooling 86.3&nbsp;&deg;F dry bulb, 71.3&nbsp;&deg;F mean coincident wet bulb. The altitude matters &mdash; at 13.6 psia the standard air constants change, so 1.08 becomes 1.00 and 4,840 becomes 4,480.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Key decisions</h2>
+      <div class="content">
+        <ol class="points">
+          <li><span class="n">1</span><div><b>Predict before modelling</b><span class="t">The design temperature difference is only 11.3&nbsp;&deg;F, so conduction through the walls had to be small and the sun through the glass had to dominate. I wrote that down first. The hand calculation then put the window at a little over half the load, and Revit put it at 86% &mdash; both agree the glass is the whole story, which is the useful finding.</span></div></li>
+          <li><span class="n">2</span><div><b>Never add peaks from different hours</b><span class="t">Each surface peaks at its own time of day, so summing each one&rsquo;s own maximum invents a load that never happens. I wrote a second script that evaluates every surface at the <i>same</i> hour and sweeps the day. The real peak is hour 13.</span></div></li>
+          <li><span class="n">3</span><div><b>Draw the sheet, not just the model</b><span class="t">A load number on its own is not a deliverable. The branch duct is sized by equal friction at about 0.09 in.w.g. per 100 ft, the grille is selected from a manufacturer&rsquo;s table, and it is all on a titled, scaled sheet marked <i>Study &ndash; Not for Construction</i>.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Where the two methods disagree</h2>
+      <div class="content">
+        <div class="stats">
+          <div class="stat"><span class="v">3,918<small>Btu/h</small></span><span class="k">By hand &middot; July, 1 PM</span></div>
+          <div class="stat"><span class="v">4,386<small>Btu/h</small></span><span class="k">Revit &middot; November, 1 PM</span></div>
+          <div class="stat"><span class="v">11.9<small>%</small></span><span class="k">Difference</span></div>
+        </div>
+        <p>They disagree for a reason I can name. The hand method&rsquo;s tables are published for <b>21 July only</b>, so it can never find a peak outside summer. Revit sweeps the whole year, and it found the peak in <b>November</b> &mdash; which sounds wrong until you do the geometry. At this latitude the midday sun sits 73&deg; above the horizon in July but only 33&deg; in November, and a <i>vertical</i> south window catches roughly 2.9 times as much direct beam at the lower angle. The room is mostly south glass, so its worst hour is a cold, bright afternoon, not a hot one.</p>
+        <p><b>So the 11.9% is not noise and not an error.</b> It is the hand method looking at one summer day and Revit looking at all of them. In practice it is one duct size: my 181 CFM wants an 8&nbsp;inch branch, Revit&rsquo;s 156 CFM wants 7&nbsp;inch. Two defensible methods, two different hole saws.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Two mistakes worth keeping</h2>
+      <div class="content">
+        <p><b>The roof was four feet in the air.</b> The model reported the right floor area and the right volume, and the loads looked plausible &mdash; but the upper level sat at 12&prime;-0&Prime; above 8&prime;-0&Prime; walls, so the roof was floating. I only caught it from a <i>Maximum Ridge Height</i> of 12&prime;-9&Prime;. Every check I had been running was a plan measurement, and no plan measurement can see height.</p>
+        <p><b>Fixing a real error made the agreement worse.</b> Two walls that face heated rooms were being treated as exterior. Correcting them is unambiguously right &mdash; and it moved the two methods from 7.1% apart to 11.9% apart. The closer number had been partly luck: an error in the model was cancelling a difference in the method. I kept both numbers in the write-up rather than quietly reporting the better one.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>What I&rsquo;d do next</h2>
+      <div class="content">
+        <p>Three things are honestly unfinished, and I would rather say so than round them off:</p>
+        <ol class="points">
+          <li><span class="n">1</span><div><b>Read the window sticker</b><span class="t">The glass is 86% of the load, and its solar heat gain coefficient is currently a handbook range for double glazing, not a reading off the NFRC label. That single number moves the answer more than anything else in the calculation.</span></div></li>
+          <li><span class="n">2</span><div><b>Read the AC nameplate</b><span class="t">I set out to ask whether the air conditioner is the right size and I cannot answer it yet, because I have not read the nameplate or established whether that unit serves this room or the whole house. A 0.35-ton room load and a whole-house unit are not comparable figures, so I am not making the comparison.</span></div></li>
+          <li><span class="n">3</span><div><b>Get it reviewed</b><span class="t">I have not taken thermodynamics or heat transfer yet &mdash; this is the handbook method, applied carefully, with every assumption written down and sourced. I would want an engineer who does this for a living to check it.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Ehan Bhuiyan · ehanb@vt.edu · <a href="https://www.linkedin.com/in/ehan-bhuiyan-4a57a7388/" target="_blank" rel="noopener">LinkedIn</a></span>
+    <span>Images rendered in SOLIDWORKS Educational Edition</span>
+  </footer>
+</div>
+
+<dialog id="lb" aria-label="Enlarged image">
+  <button type="button" id="lb-close">Close</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+<script>
+(function () {
+  // LinkedIn: paste the profile URL here and the button appears.
+  var LINKEDIN_URL = "https://www.linkedin.com/in/ehan-bhuiyan-4a57a7388/";
+  if (LINKEDIN_URL) { var li = document.getElementById('linkedin'); li.href = LINKEDIN_URL; li.hidden = false; }
+
+  // one page per project, routed on the hash
+  var views = { 'home': 'view-home', 'room-load': 'view-room-load', 'cold-plate': 'view-cold-plate', 'wall-bracket': 'view-wall-bracket', 'brake-pedal': 'view-brake-pedal', 'helix-bloom': 'view-helix-bloom', 'team-turbine': 'view-team-turbine', 'baja-bracket': 'view-baja-bracket', 'robot-arm': 'view-robot-arm' };
+  function route() {
+    var key = (location.hash || '').replace('#', '');
+    if (!views[key]) key = 'home';
+    Object.keys(views).forEach(function (k) { document.getElementById(views[k]).hidden = (k !== key); });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  // copy email
+  var btn = document.getElementById('copy-email'), lbl = document.getElementById('copy-label');
+  btn.addEventListener('click', function () {
+    var done = function () { lbl.textContent = 'Copied'; setTimeout(function () { lbl.textContent = 'Copy'; }, 1600); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(btn.querySelector('.addr'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); lbl.textContent = 'Selected';
+    };
+    try { navigator.clipboard.writeText('ehanb@vt.edu').then(done, fallback); } catch (e) { fallback(); }
+  });
+
+  // lightbox
+  var dlg = document.getElementById('lb'), img = document.getElementById('lb-img'), cap = document.getElementById('lb-cap');
+  document.querySelectorAll('.shot img').forEach(function (el) {
+    el.tabIndex = 0;
+    function open() { img.src = el.src; img.alt = el.alt; cap.textContent = el.getAttribute('data-cap') || ''; if (dlg.showModal) dlg.showModal(); }
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  document.getElementById('lb-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ehan Bhuiyan Portfolio (print)</title>
+<style>
+@page { size: Letter; margin: 0.45in 0.5in; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 10pt/1.4 "Segoe UI", Arial, sans-serif; color: #131a21; }
+.page { page-break-after: always; break-after: page; height: 10.05in; display: flex; flex-direction: column; gap: 10px; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #131a21; padding-bottom: 4px; }
+.top .who { font-weight: 700; letter-spacing: .02em; }
+.top .ctc { color: #56626f; font-size: 8.5pt; }
+h1 { font: 700 24pt/1.05 "Segoe UI", Arial, sans-serif; margin: 2px 0 0; }
+.kicker { color: #0a6cb3; font-weight: 600; font-size: 9pt; }
+.lede { font-size: 10.5pt; margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border: 1.5px solid #131a21; }
+.facts div { padding: 4px 8px; border-right: 1px solid #c3ccd5; }
+.facts div:last-child { border-right: 0; }
+.facts b { display: block; font-size: 7.5pt; color: #56626f; text-transform: uppercase; letter-spacing: .06em; }
+.imgs { display: grid; gap: 8px; }
+.imgs.two { grid-template-columns: 1fr 1fr; }
+.imgs.three { grid-template-columns: 1fr 1fr 1fr; }
+figure { margin: 0; display: flex; flex-direction: column; min-height: 0; }
+figure img { width: 100%; flex: 1; min-height: 0; object-fit: contain; background: #eef1f4; border: 1px solid #c3ccd5; display: block; }
+figure img.fill { object-fit: cover; }
+figcaption { font-size: 8pt; color: #56626f; margin-top: 2px; }
+.cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+h2 { font-size: 11pt; margin: 0 0 3px; border-bottom: 1px solid #c3ccd5; }
+ul { margin: 0; padding-left: 16px; }
+li { margin-bottom: 3px; }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+.nums div { border: 1.5px solid #131a21; padding: 4px 6px; }
+.nums .v { font-size: 15pt; font-weight: 700; display: block; line-height: 1.1; }
+.nums .k { font-size: 7.5pt; color: #56626f; text-transform: uppercase; }
+.bad { color: #c81e1e; font-weight: 700; } .good { color: #14823c; font-weight: 700; }
+.cover { justify-content: center; gap: 18px; }
+.cover h1 { font-size: 40pt; }
+.idx { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.idx div { border: 1.5px solid #131a21; padding: 8px 10px; }
+.idx img { height: 1.05in; width: 100%; object-fit: contain; background: #eef1f4; margin-bottom: 4px; }
+.idx b { font-size: 11pt; display: block; }
+.foot { margin-top: auto; font-size: 7.5pt; color: #56626f; border-top: 1px solid #c3ccd5; padding-top: 3px; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="page cover">
+  <div class="kicker">Mechanical Engineering · Virginia Tech · Project Portfolio</div>
+  <h1>Ehan Bhuiyan</h1>
+  <p class="lede">I design mechanical parts and check that they work: hand calculations first, then FEA, then a drawing someone could build from. One page per project follows. Sophomore, Virginia Tech ME · Baja SAE (manufacturing) · Hume Center Ut ProSat-2.</p>
+  <div class="idx">
+    <div><img src="images/m01_sheet_m101.jpg" alt=""><b>1 · Room Cooling Load: Hand Calc vs Revit</b>One measured room, sized twice: 3,918 Btu/h by the ASHRAE hand method, 4,386 Btu/h by Revit. The 11.9% gap is one duct size, and the write-up says why.</div>
+    <div><img src="images/p01_pedal_trimetric.png" alt=""><b>2 · Race-Car Brake Pedal</b>7075-T6 aluminium, 2000 N design load. FEA showed v1 failed (FOS 1.42); four designs later, FOS 2.54 at 319 g.</div>
+        <div><img src="images/r01_arm_trimetric.png" alt=""><b>3 · 4-DOF Desktop Robot Arm</b>PLA designed for FDM, 3 MG996R + SG90 servos, 100 g at 300 mm. Torque calcs set the payload; FEA took the upper arm from FOS 6.9 to 12.8.</div>
+        <div><img src="images/k01_bracket_trimetric.png" alt=""><b>4 · Baja Pedal-Box Pivot Bracket</b>Laser-cut, press-brake-bent 4130 steel carrying the pedal's 7.9 kN pivot load. v1 FOS 1.55 → v2 2.44, 100 g.</div><div><img src="images/03_section_plan_iso.png" alt=""><b>5 · Liquid-Cooled Cold Plate</b>Serpentine-channel plate for a power module. Structural FEA (FOS ≈ 215), thermal FEA (36.7 °C peak at 300 W), GD&amp;T drawing.</div>
+    <div><img src="images/t01_turbine_cad.jpg" alt=""><b>6 · Hybrid Wind Turbine (team)</b>ENGE 1216, six people. My parts: CFD in SOLIDWORKS Flow Simulation, Python analysis tools, Gantt chart and presentation.</div>
+    <div><img src="images/h01_helix_assembly.png" alt=""><b>7 · Helix Bloom (individual concept)</b>ENGE 1216: sketch → paper prototype → SOLIDWORKS loft and assembly.</div>
+    <div><img src="images/b01_bracket_trimetric.png" alt=""><b>8 · 3D-Printed Truss Wall Bracket</b>59 g PLA, prints without supports, FOS ≈ 21 at 50 N.</div>
+  </div>
+  <p class="ctc" style="color:#56626f">ehanb@vt.edu · (804) 610-1549 · linkedin.com/in/ehan-bhuiyan-4a57a7388</p>
+</section>
+
+<!-- ============ ROOM COOLING LOAD ============ -->
+<section class="page">
+  <div class="top"><span class="who">EHAN BHUIYAN · PORTFOLIO</span><span class="ctc">1 / 8</span></div>
+  <div class="kicker">Building HVAC · Personal project · Dec 2026</div>
+  <h1>Room Cooling Load: Hand Calc vs Revit</h1>
+  <p class="lede">Requirement: size the cooling load for one real room and produce a drawing from it. Goal: get two independent answers — ASHRAE hand method and Revit load analysis — and be able to explain the gap between them.</p>
+  <div class="facts"><div><b>Role</b>Measurement, hand calc, Revit model, sheet</div><div><b>Tools</b>Revit 2027, Python, ASHRAE Fundamentals Ch. 28</div><div><b>Room</b>13&#8242;-6&#8243; × 11&#8242;-6&#8243; × 8&#8242;-0&#8243; · 155 ft²</div><div><b>Answers</b>3,918 vs 4,386 Btu/h</div></div>
+  <div class="imgs" style="height:3.3in">
+    <figure><img src="images/m01_sheet_m101.jpg" class="fill" alt=""><figcaption>Sheet M-101 at 1/4&#8243; = 1&#8242;-0&#8243;: the room, its supply branch and grille, and the load it was sized from. Marked <span class="bad">Study – Not for Construction</span>.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>What I did</h2>
+      <ul>
+        <li><b>Measured it myself:</b> tape measure, every wall, window and door, plus a fixture-by-fixture count of the internal gains.</li>
+        <li><b>Design conditions:</b> ASHRAE station WMO 724113 (Virginia Tech / Montgomery Exec), 2,132 ft. 1% cooling 86.3 °F DB / 71.3 °F MCWB. At 13.6 psia the air constants change: 1.08 → 1.00, 4,840 → 4,480.</li>
+        <li><b>Hand load:</b> CLTD/SCL/CLF method. q = U·A·CLTD for the envelope, A·SC·SCL for the glass, with every table row sourced and every assumption written down.</li>
+        <li><b>Hour sweep:</b> each surface peaks at a different time, so summing their individual maxima invents a load that never occurs. A script evaluates all of them at the same hour and sweeps the day — the peak is hour 13.</li>
+        <li><b>Revit:</b> the same room modelled with spaces, a system-zone and real envelope U-values, then Heating and Cooling Loads run against it.</li>
+        <li><b>Duct:</b> equal friction at ~0.09 in.w.g./100 ft, grille picked from a manufacturer's table, all drawn on sheet M-101.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Results</h2>
+      <div class="nums"><div><span class="v">3,918</span><span class="k">Btu/h by hand</span></div><div><span class="v">4,386</span><span class="k">Btu/h in Revit</span></div><div><span class="v">11.9%</span><span class="k">Difference</span></div></div>
+      <p style="margin:8px 0 0"><b>Why they differ:</b> the hand method's tables are published for 21 July only, so it cannot find a peak outside summer. Revit sweeps the year and peaks in <b>November</b> — because the midday sun sits 73° up in July but 33° in November, and a vertical south window catches ~2.9× the direct beam at the lower angle. This room is mostly south glass.</p>
+      <p style="margin:6px 0 0"><b>Cost of the gap:</b> one duct size. 181 CFM wants an 8&#8243; branch, 156 CFM wants 7&#8243;.</p>
+      <p style="margin:6px 0 0"><b>Lesson:</b> correcting a genuine model error — two walls wrongly set exterior — moved the methods from 7.1% to <b>11.9%</b> apart. The closer number had been partly luck. I kept both.</p>
+      <p style="margin:6px 0 0"><b>Open:</b> the window's SHGC is a handbook range, not the NFRC sticker, and it drives 86% of the load. The AC nameplate is unread, so I make <i>no</i> claim about whether the unit is oversized.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Ehan Bhuiyan · ehanb@vt.edu</span><span>Revit 2027 · ASHRAE Fundamentals Ch. 28</span></div>
+</section>
+
+<!-- ============ PEDAL ============ -->
+<section class="page">
+  <div class="top"><span class="who">EHAN BHUIYAN · PORTFOLIO</span><span class="ctc">2 / 8</span></div>
+  <div class="kicker">Vehicle design · Personal project · Nov 2026</div>
+  <h1>Race-Car Brake Pedal</h1>
+  <p class="lede">Requirement: a race-car brake pedal that survives a 2000 N driver push. Goal: a light, machinable pedal with a factor of safety ≥ 2 against yield.</p>
+  <div class="facts"><div><b>Role</b>Design, hand calcs, FEA, drawing</div><div><b>Tools</b>SOLIDWORKS + Simulation</div><div><b>Material</b>7075-T6, 1/2" plate</div><div><b>Size · mass</b>265 × 57 × 70 mm · 319 g</div></div>
+  <div class="imgs two" style="height:3.5in">
+    <figure><img src="images/p02_stress_v1.png" class="fill" alt=""><figcaption><span class="bad">v1: FOS 1.42</span>. Hot spots at the tight tab corner and the long slot.</figcaption></figure>
+    <figure><img src="images/p03_stress_v4.png" class="fill" alt=""><figcaption><span class="good">v4: FOS 2.54</span>. Stress spread evenly along the arm (peak 199 MPa).</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>What I did</h2>
+      <ul>
+        <li><b>Statics:</b> moments about the pivot. With a 4.94:1 ratio, 2000 N on the pad means 9.9 kN on the pushrod and 7.9 kN at the pivot.</li>
+        <li><b>Sizing:</b> a tapered arm, because the moment falls to zero at the pad. Checked σ = Mc/I along the arm; the hand calc predicted FOS 2.66.</li>
+        <li><b>FEA:</b> hinge at the pivot, pushrod held along its axis only. Reactions summed to 2000 N; the peak changed about 3% on the finest mesh.</li>
+        <li><b>Iterations:</b>
+          <ul>
+            <li>v2: bigger fillets and short slots.</li>
+            <li>v3: tab tapered into the arm.</li>
+            <li>v4: arm widened where the moment peaks.</li>
+          </ul>
+        </li>
+        <li><b>Fatigue (Goodman):</b> FOS 1.7 at a hard-braking 1000 N, and about 10⁸ presses even at 2000 N.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Results</h2>
+      <div class="nums"><div><span class="v">2.54</span><span class="k">Min FOS (yield)</span></div><div><span class="v">319 g</span><span class="k">Mass</span></div><div><span class="v">2.8 mm</span><span class="k">Pad deflection</span></div></div>
+      <p style="margin:8px 0 0"><b>Lesson:</b> hand calcs size the part; FEA finds where it will crack. Where the arm is plain, the FEA matched beam theory within about 6%.</p>
+      <p style="margin:6px 0 0"><b>Drawing:</b> A3 at 1:1, H7 bore for a press-fit bushing, datums A and B, position Ø0.1, perpendicularity 0.02.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Ehan Bhuiyan · ehanb@vt.edu</span><span>SOLIDWORKS Educational Edition</span></div>
+</section>
+
+<!-- ============ ROBOT ARM ============ -->
+<section class="page">
+  <div class="top"><span class="who">EHAN BHUIYAN · PORTFOLIO</span><span class="ctc">3 / 8</span></div>
+  <div class="kicker">Robotics · Personal project · Dec 2026</div>
+  <h1>4-DOF Desktop Robot Arm</h1>
+  <p class="lede">A 3D-printable desktop arm (base yaw, shoulder, elbow, gripper) on hobby servos. Requirement: lift 100 g at about 300 mm reach without holding any servo above 50% of its stall torque.</p>
+  <div class="facts"><div><b>Role</b>Design, torque sizing, FEA, drawing</div><div><b>Tools</b>SOLIDWORKS assembly + Simulation</div><div><b>Material</b>PLA (design for FDM), M3 screws</div><div><b>Actuators</b>3× MG996R, 1× SG90</div></div>
+  <div class="imgs two" style="height:3.0in">
+    <figure><img src="images/r01_arm_trimetric.png" alt=""><figcaption>Full assembly in the worst pose (arm straight out). 6 printable parts, 10 components, 0 interferences.</figcaption></figure>
+    <figure><img src="images/r04_arm_stress_v2.png" alt=""><figcaption>Upper arm v2 at 2× load: peak 3.9 MPa, <span class="good">FOS 12.8</span>, deflection 0.23 mm.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>What I did</h2>
+      <ul>
+        <li><b>Torque budget:</b> weight × distance with SOLIDWORKS part masses. Shoulder 0.54 N·m vs 1.08 N·m stall (margin 2.0), elbow margin 4.1. <b>The shoulder sets the 100 g payload.</b></li>
+        <li><b>Layout:</b> the elbow servo drops through a window in the upper arm, keeping its 55 g near the shoulder.</li>
+        <li><b>FEA (upper arm):</b> fixed at the horn screws; outboard weight + elbow torque as a couple on the servo screws, ×2 dynamic. Reactions matched (4.44 N).</li>
+        <li><b>v1 → v2:</b> v1's peak climbed with the mesh (5.0 → 7.2 MPa), a sharp-corner singularity, and the 6 mm strips beside the window flexed. Widened the end 32 → 40 mm and added R1 reliefs.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Results</h2>
+      <div class="nums"><div><span class="v">6.9 → 12.8</span><span class="k">FOS v1 → v2</span></div><div><span class="v">−43%</span><span class="k">Deflection</span></div><div><span class="v">2.0</span><span class="k">Shoulder margin</span></div></div>
+      <p style="margin:8px 0 0"><b>Lesson:</b> the servo, not the plastic, limits the arm. Beam theory missed by up to 48% along the slot until I added the strips' local bending; then it was within 5%.</p>
+      <p style="margin:6px 0 0"><b>Next:</b> a lazy-susan thrust bearing under the turntable, then print and load-test the upper arm.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Ehan Bhuiyan · ehanb@vt.edu</span><span>SOLIDWORKS Educational Edition</span></div>
+</section>
+
+<!-- ============ BAJA BRACKET ============ -->
+<section class="page">
+  <div class="top"><span class="who">EHAN BHUIYAN · PORTFOLIO</span><span class="ctc">4 / 8</span></div>
+  <div class="kicker">For Baja SAE (manufacturing team) · Personal project · Dec 2026</div>
+  <h1>Pedal-Box Pivot Bracket</h1>
+  <p class="lede">The frame mount my brake pedal pivots on, designed the way the shop builds it: laser-cut flat, press-brake bent, welded to the frame. It carries the pedal's 7,889 N pivot load on an M8 bolt in double shear.</p>
+  <div class="facts"><div><b>Load</b>7,889 N (from pedal calcs)</div><div><b>Tools</b>SOLIDWORKS + Simulation</div><div><b>Material</b>1/8" 4130 steel, normalized</div><div><b>Size · mass</b>50 × 25.6 × 47 mm · 99.8 g</div></div>
+  <div class="imgs two" style="height:3.2in">
+    <figure><img src="images/k01_bracket_trimetric.png" alt=""><figcaption>One blank, two press-brake bends (inside R3 ≈ 1t), R10 ear tops.</figcaption></figure>
+    <figure><img src="images/k02_bracket_stress.png" alt=""><figcaption>v2 von Mises. The hot spots at the fixed edges are singularities (they grew with mesh; deflection didn't).</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>What I did</h2>
+      <ul>
+        <li><b>Hand calcs (v1):</b> ear bending 147 MPa, hole bearing 147 MPa, tear-out shear 79 MPa.</li>
+        <li><b>Caught a modelling bug:</b> the reactions summed to 15,778 N, twice the load, because SOLIDWORKS applies a force <i>per face</i>. I split the load per bore.</li>
+        <li><b>v1 failed:</b> 297 MPa at the ear root where the ear meets the bend (FOS 1.55), about 2× beam theory, from the stress concentration.</li>
+        <li><b>v2:</b> widened the ear base 40 → 50 mm (stress ∝ 1/w²) and kept cheap 1/8" stock.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Results</h2>
+      <div class="nums"><div><span class="v">2.44</span><span class="k">Min FOS (v2)</span></div><div><span class="v">189 MPa</span><span class="k">Ear root</span></div><div><span class="v">99.8 g</span><span class="k">Mass</span></div></div>
+      <p style="margin:8px 0 0"><b>Shop notes:</b> cut the hole before bending (ream if misaligned), bend across the grain, fixture on the tube with a dummy M8 bolt, TIG-weld the base edges only.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Ehan Bhuiyan · ehanb@vt.edu</span><span>SOLIDWORKS Educational Edition</span></div>
+</section>
+<!-- ============ COLD PLATE ============ -->
+<section class="page">
+  <div class="top"><span class="who">EHAN BHUIYAN · PORTFOLIO</span><span class="ctc">5 / 8</span></div>
+  <div class="kicker">Thermal hardware · Personal project · Nov 2026</div>
+  <h1>Liquid-Cooled Cold Plate</h1>
+  <p class="lede">An aluminium plate that cools a 90 × 70 mm power-electronics module through a coolant channel sealed inside it. Both ports are on one end.</p>
+  <div class="facts"><div><b>Role</b>Design, assembly, drawing, FEA</div><div><b>Tools</b>SOLIDWORKS + Simulation</div><div><b>Material</b>6061-T6 aluminium</div><div><b>Size · mass</b>200 × 120 × 18 mm · 977 g</div></div>
+  <div class="imgs three" style="height:2.3in">
+    <figure><img src="images/03_section_plan_iso.png" class="fill" alt=""><figcaption>Cut-away: six channel runs, five U-turns.</figcaption></figure>
+    <figure><img src="images/06_assembly_iso.png" class="fill" alt=""><figcaption>Assembly with the module in its 0.5 mm recess.</figcaption></figure>
+    <figure><img src="images/10_thermal_iso.png" alt=""><figcaption>Thermal FEA at 300 W: 36.7 °C peak (scale in K).</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>What I did</h2>
+      <ul>
+        <li><b>Six runs, not five</b>, so the coolant returns and both ports sit on the same end.</li>
+        <li><b>Leak-proof bolt holes:</b> walls between channels widened to leave 3 mm of solid metal around each through hole.</li>
+        <li><b>Locating recess</b> for the module; its floor is datum A on the GD&amp;T drawing.</li>
+        <li><b>Structural FEA:</b> 100 N module load, flanges fixed: 1.28 MPa peak, FOS ≈ 215.</li>
+        <li><b>Thermal (assumed 300 W, 2 L/min water):</b> Re ≈ 4150 → Gnielinski → h ≈ 2100 W/m²·K. The hand calc bracketed 30–38 °C; the steady-state FEA gave <b>36.7 °C</b>, converged to within 0.2%.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Results</h2>
+      <div class="nums"><div><span class="v">36.7 °C</span><span class="k">Peak at 300 W</span></div><div><span class="v">+11 °C</span><span class="k">Above coolant</span></div><div><span class="v">≈ 215</span><span class="k">Static FOS</span></div></div>
+      <figure style="margin-top:8px;height:1.55in"><img src="images/07_drawing.png" alt=""></figure>
+      <p style="margin:4px 0 0"><b>Pressure drop:</b> ≈ 1.2 kPa at 2 L/min, which a small pump handles easily. <b>Next:</b> model the thermal pad, and split the plate into a base plus an O-ring-sealed lid so it can be machined.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Ehan Bhuiyan · ehanb@vt.edu</span><span>SOLIDWORKS Educational Edition</span></div>
+</section>
+
+<!-- ============ TEAM TURBINE ============ -->
+<section class="page">
+  <div class="top"><span class="who">EHAN BHUIYAN · PORTFOLIO</span><span class="ctc">6 / 8</span></div>
+  <div class="kicker">Team project · ENGE 1216 · Fall 2026 · Team 83-01, 6 members</div>
+  <h1>Hybrid Savonius–Darrieus Wind Turbine</h1>
+  <p class="lede">A rooftop turbine for Santorini shaped like a classical column: a Savonius core to self-start, Darrieus blades for power. <b>My roles:</b> CFD, programming, the Gantt chart and the final PowerPoint.</p>
+  <div class="facts"><div><b>Tools I used</b>SOLIDWORKS Flow Simulation, Python, MATLAB, PowerPoint</div><div><b>Full size</b>1.2 m tall × Ø0.9 m</div><div><b>Prototype</b>2 ft 3 in, built in the Frith Lab</div><div><b>Test result</b>Self-started, 10–12 RPM</div></div>
+  <div class="imgs three" style="height:2.7in">
+    <figure><img src="images/t01_turbine_cad.jpg" alt=""><figcaption>Team CAD model.</figcaption></figure>
+    <figure><img src="images/t02_prototype_frith.jpg" alt=""><figcaption>Final prototype in the Frith Lab rig.</figcaption></figure>
+    <figure><img src="images/t03_prototype_early.jpg" alt=""><figcaption>Early fan-test prototype.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>CFD (SOLIDWORKS Flow Simulation)</h2>
+      <ul>
+        <li>Savonius rotor at one fixed angle; same 6.50 × 3.38 × 3.45 m domain and about 114k-cell mesh for every run.</li>
+        <li>Torque <b>0.091 / 0.162 / 0.475 N·m</b> at 4.5 / 6 / 10 m/s.</li>
+        <li>V² check: 4.9× expected, 5.2× simulated, close. I flagged edge-separation mesh resolution as the likely gap.</li>
+        <li>Limit: one angle, no Darrieus blades. Next would be a rotating sweep of the full rotor.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Python tools</h2>
+      <ul>
+        <li><b>hybrid_performance.py:</b> P = τω, tip-speed ratio and Cp from test data; flags Cp above the Betz limit.</li>
+        <li><b>energy_estimator.py:</b> 2 turbines at 7 m/s ≈ <b>1.63 kWh/day</b>, reported honestly as 6–8% of a home's need (NSPE code).</li>
+        <li><b>Gantt chart</b> for six people, and the <b>final PowerPoint</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Ehan Bhuiyan · ehanb@vt.edu</span><span>SOLIDWORKS Educational Edition</span></div>
+</section>
+<!-- ============ HELIX BLOOM ============ -->
+<section class="page">
+  <div class="top"><span class="who">EHAN BHUIYAN · PORTFOLIO</span><span class="ctc">7 / 8</span></div>
+  <div class="kicker">Individual design assignment · ENGE 1216 · Fall 2026 · my own concept, before the team turbine</div>
+  <h1>Helix Bloom Wind Turbine</h1>
+  <p class="lede">A quiet, compact turbine to help power air conditioning for small businesses in European cities. My concept: a three-blade, twisted, drag-based vertical-axis rotor.</p>
+  <div class="facts"><div><b>Role</b>Individual design within the team scope</div><div><b>Tools</b>Sketching, prototyping, SOLIDWORKS</div><div><b>Materials</b>Prototype: cardstock, cardboard · CAD: PVC, pine</div><div><b>Size</b>≈ 9 in tall × 5.5 in wide</div></div>
+  <div class="imgs three" style="height:3.1in">
+    <figure><img src="images/h02_sketch.png" alt=""><figcaption>1. Hand sketches with the key dimensions.</figcaption></figure>
+    <figure><img src="images/h03_paper_prototype.png" alt=""><figcaption>2. Paper prototype, fan-tested.</figcaption></figure>
+    <figure><img src="images/h01_helix_assembly.png" alt=""><figcaption>3. SOLIDWORKS assembly.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>Key decisions and trade-offs</h2>
+      <ul>
+        <li><b>Drag-based vertical-axis rotor:</b> takes wind from any direction and runs slowly, so it's quiet. It gives up efficiency, which the brief accepted.</li>
+        <li><b>75° helical twist:</b> part of a blade always faces the wind, giving smoother torque and self-starting. The cost is harder fabrication.</li>
+        <li><b>Three blades at 120°:</b> balanced, with steadier torque and the "bloom" look. The cost is more material.</li>
+        <li><b>Lightened end caps:</b> lower inertia, so it starts in lighter wind.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Prototype → CAD</h2>
+      <ul>
+        <li>The paper prototype spun in front of a fan, but unevenly: the hand-twisted blades weren't identical.</li>
+        <li>CAD fixed that: the blade is lofted through four sections, each turned 25°; end caps have a hub and cut-outs; and a shaft, all assembled.</li>
+        <li><b>Next:</b> 3D-print matched blades, and measure RPM against wind speed for two- vs three-blade designs.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Ehan Bhuiyan · ehanb@vt.edu</span><span>SOLIDWORKS Educational Edition</span></div>
+</section>
+
+<!-- ============ BRACKET ============ -->
+<section class="page">
+  <div class="top"><span class="who">EHAN BHUIYAN · PORTFOLIO</span><span class="ctc">8 / 8</span></div>
+  <div class="kicker">3D-printed hardware · Personal project · Nov 2026</div>
+  <h1>3D-Printed Truss Wall Bracket</h1>
+  <p class="lede">A wall bracket that holds 50 N (about 5 kg) at a hanging hole with FOS ≥ 2, mounts with 2 × M4 screws, and prints with no support material.</p>
+  <div class="facts"><div><b>Role</b>Design, FEA, drawing</div><div><b>Tools</b>SOLIDWORKS + Simulation</div><div><b>Material</b>PLA, FDM printed</div><div><b>Size · mass</b>110 × 73 × 25 mm · 58.6 g</div></div>
+  <div class="imgs three" style="height:2.9in">
+    <figure><img src="images/b01_bracket_trimetric.png" class="fill" alt=""><figcaption>Arm + strut triangle ending at the Ø8 hanging hole.</figcaption></figure>
+    <figure><img src="images/b03_sim_stress.png" class="fill" alt=""><figcaption>Von Mises at 50 N; the 5.2 MPa spike at the fixture is a singularity.</figcaption></figure>
+    <figure><img src="images/b05_drawing.png" alt=""><figcaption>A3 drawing: datum A, flatness 0.2, print notes.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>What I did</h2>
+      <ul>
+        <li><b>Truss shape:</b> the strut points straight at the hole, so the load is carried in tension and compression instead of bending.</li>
+        <li><b>Printed flat:</b> the layers run along the members (printed parts are weakest between layers) and nothing overhangs.</li>
+        <li><b>FEA:</b> screw heads as fixed rings, the wall as a rigid contact surface, 50 N on the top half of the hole, mesh refined three times.</li>
+        <li><b>Read the results critically:</b> the fixture spike kept rising with mesh refinement, the sign of a singularity, so the real peak is 2.3 MPa at the arm–plate joint.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Results</h2>
+      <div class="nums"><div><span class="v">≈ 21</span><span class="k">FOS (target 2)</span></div><div><span class="v">2.3 MPa</span><span class="k">Real peak stress</span></div><div><span class="v">0.03 mm</span><span class="k">Deflection</span></div></div>
+      <p style="margin:8px 0 0"><b>Next:</b> print it and load it to failure (printed PLA is weaker than bulk data), slim the members, and check creep under constant load.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Ehan Bhuiyan · ehanb@vt.edu</span><span>SOLIDWORKS Educational Edition</span></div>
+</section>
+
+</body>
+</html>
