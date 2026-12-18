@@ -180,7 +180,7 @@ dialog#lb button { position: absolute; top: 8px; right: 8px; font: 600 13px/1 va
           <div class="body">
             <div class="eyebrow">Robotics · personal project · 2026</div>
             <h3>4-DOF Desktop Robot Arm</h3>
-            <p>An arm designed for FDM printing, with 3 MG996R servos and an SG90 gripper. Torque hand calcs set the 100 g payload, and FEA took the upper arm from FOS 6.9 to 12.8 and cut its deflection by 43%.</p>
+            <p>An arm designed for FDM printing, with 3 MG996R servos and an SG90 gripper. Torque hand calcs set the 100 g payload, and FEA took the upper arm from FOS 6.9 to 13.4 and cut its deflection by 42%.</p>
             <div class="tags"><span>SOLIDWORKS assembly</span><span>Torque sizing</span><span>FEA</span><span>3D printing</span></div>
             <span class="go">View project →</span>
           </div>
@@ -572,7 +572,7 @@ dialog#lb button { position: absolute; top: 8px; right: 8px; font: 600 13px/1 va
       <h2>Layout decisions</h2>
       <div class="content">
         <ol class="points">
-          <li><span class="n">1</span><div><b>Flat printed links bolted to servo horns</b><span class="t">Each link is a 6 mm PLA plate that prints flat with no supports. It mounts to the servo's round horn with a Ø3.4 centre screw and 4 screws on an Ø18 circle.</span></div></li>
+          <li><span class="n">1</span><div><b>Flat printed links bolted to servo horns</b><span class="t">Each link is a 6 mm PLA plate that prints flat with no supports. It mounts to the servo's round horn with a Ø8 centre clearance hole and 4 M3 screws on a Ø14 bolt circle.</span></div></li>
           <li><span class="n">2</span><div><b>Elbow servo through a window in the upper arm</b><span class="t">The servo body drops through a window and its flange screws to the link. Its 55 g sits close to the shoulder, which cuts the torque the shoulder servo has to hold.</span></div></li>
           <li><span class="n">3</span><div><b>Simple claw gripper</b><span class="t">An SG90 swings one jaw against a fixed jaw. 3.75 N of squeeze with μ ≈ 0.4 holds the 100 g payload at a safety factor of 3.1.</span></div></li>
         </ol>
@@ -604,16 +604,16 @@ dialog#lb button { position: absolute; top: 8px; right: 8px; font: 600 13px/1 va
             <figcaption>v1: the thin strips beside the window do most of the bending.</figcaption>
           </figure>
           <figure>
-            <div class="shot"><img src="images/r04_arm_stress_v2.png" alt="v2 stress plot" data-cap="v2 von Mises: wider 40 mm end, 10 mm strips, R1 corner reliefs. Peak 3.9 MPa, FOS 12.8."></div>
+            <div class="shot"><img src="images/r04_arm_stress_v2.png" alt="v2 stress plot" data-cap="v2 von Mises: wider 40 mm end, 10 mm strips, R1 corner reliefs. Peak 3.73 MPa, FOS 13.4."></div>
             <figcaption>v2: wider end and rounded window corners.</figcaption>
           </figure>
         </div>
         <div class="stats">
-          <div class="stat"><span class="v">6.9 → 12.8</span><span class="k">FOS, v1 → v2</span></div>
-          <div class="stat"><span class="v">0.41 → 0.23<small>mm</small></span><span class="k">Elbow deflection (−43%)</span></div>
+          <div class="stat"><span class="v">6.9 → 13.4</span><span class="k">FOS, v1 → v2</span></div>
+          <div class="stat"><span class="v">0.41 → 0.238<small>mm</small></span><span class="k">Elbow deflection (−42%)</span></div>
           <div class="stat"><span class="v">+6<small>g</small></span><span class="k">Cost: shoulder torque +1%</span></div>
         </div>
-        <p><b>The v1 peak kept climbing as I refined the mesh</b> (5.0 → 5.7 → 7.2 MPa). That meant a singularity at the sharp window corner, not a real stress. R1 corner reliefs made it settle (3.4–3.9 MPa). Strength was never the problem; stiffness was. So I widened the elbow end from 32 to 40 mm.</p>
+        <p><b>The v1 peak kept climbing as I refined the mesh</b> (5.0 → 5.7 → 7.2 MPa). That meant a singularity at the sharp window corner, not a real stress. R1 corner reliefs made it settle (3.3–3.7 MPa across the three meshes). Strength was never the problem; stiffness was. So I widened the elbow end from 32 to 40 mm.</p>
         <p><b>Hand calc vs FEA:</b> plain beam theory (σ = Mc/I) missed by up to 48% along the lightening slot. The slot splits the link into two thin strips, and the shear makes each strip bend on its own, like a small frame. Adding that term brought my hand calc within 5% of the FEA at every station.</p>
       </div>
     </section>
@@ -631,7 +631,7 @@ dialog#lb button { position: absolute; top: 8px; right: 8px; font: 600 13px/1 va
       <div class="content">
         <ol class="points">
           <li><span class="n">→</span><div><b>Add a thrust bearing under the turntable</b><span class="t">Right now the base servo's own bearing takes the arm's tipping moment. A lazy-susan bearing between the tower and the turntable takes it instead.</span></div></li>
-          <li><span class="n">→</span><div><b>Print it and test it</b><span class="t">Print the upper arm, hang the 2× load at the elbow, and check the deflection against the 0.23 mm the FEA predicts.</span></div></li>
+          <li><span class="n">→</span><div><b>Print it and test it</b><span class="t">Print the upper arm, hang the 2× load at the elbow, and check the deflection against the 0.238 mm the FEA predicts.</span></div></li>
         </ol>
       </div>
     </section>
